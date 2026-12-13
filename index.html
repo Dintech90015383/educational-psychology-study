@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教育心理學互動題庫暨錯題複習系統</title>
+<style>
+:root{
+  --fs:18px; --bg:#ffffff; --fg:#1f2328; --muted:#5b6370; --line:#d6dae0; --soft:#f5f7fa;
+  --accent:#1d5fa8; --accent-soft:#e8f0fa; --ok:#1b7f3b; --ok-soft:#e7f5ec; --bad:#b3261e; --bad-soft:#fbeaea;
+  --warn:#8a5a00; --warn-soft:#fff4d6; --radius:10px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;line-height:1.75;}
+button,select,input,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.top-inner{max-width:1100px;margin:0 auto;padding:.5rem 1rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.05rem;margin-right:auto;cursor:pointer;background:none;border:0;padding:.25rem 0}
+nav.menu{max-width:1100px;margin:0 auto;padding:0 1rem .5rem;display:flex;gap:.35rem;flex-wrap:wrap}
+nav.menu button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .9rem;cursor:pointer;font-size:.92rem}
+nav.menu button[aria-current="page"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:1rem 1rem 5rem}
+h1{font-size:1.45rem;margin:.5rem 0 1rem}
+h2{font-size:1.2rem;margin:1.25rem 0 .6rem}
+h3{font-size:1.05rem;margin:1rem 0 .4rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:2.6rem;padding:.35rem 1rem;border:1px solid var(--line);border-radius:var(--radius);background:#fff;cursor:pointer;font-size:.95rem}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover:not(:disabled){background:#164c87}
+.btn.danger{color:var(--bad);border-color:#e6b4b0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{min-height:2.1rem;padding:.15rem .7rem;font-size:.88rem}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:1rem;background:#fff}
+.card.soft{background:var(--soft)}
+.stat{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.notice{border-left:5px solid var(--warn);background:var(--warn-soft);padding:.7rem 1rem;border-radius:6px;margin:.75rem 0}
+.notice.info{border-color:var(--accent);background:var(--accent-soft)}
+.notice.bad{border-color:var(--bad);background:var(--bad-soft)}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.tag{font-size:.82rem;border:1px solid var(--line);border-radius:6px;padding:.05rem .5rem;background:var(--soft)}
+.tag.warn{background:var(--warn-soft);border-color:#e8c66a}
+.tag.ok{background:var(--ok-soft);border-color:#9fd3b0}
+.tag.bad{background:var(--bad-soft);border-color:#e6b4b0}
+.qbox{border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;margin:.6rem 0}
+.stem{white-space:pre-wrap;font-size:1.05rem;margin:.6rem 0}
+.subq{margin:.4rem 0 .4rem 1.2rem;white-space:pre-wrap}
+.opts{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0}
+.opt{display:flex;gap:.7rem;align-items:flex-start;text-align:left;width:100%;padding:.65rem .9rem;border:2px solid var(--line);border-radius:var(--radius);background:#fff;cursor:pointer;line-height:1.6}
+.opt:hover:not(:disabled){border-color:#9db8d8}
+.opt .lab{font-weight:700;min-width:2.2rem}
+.opt .txt{white-space:pre-wrap;flex:1}
+.opt .mark{font-weight:700;white-space:nowrap}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:inherit}
+.result{font-weight:700;padding:.5rem .9rem;border-radius:8px;margin:.6rem 0}
+.result.ok{background:var(--ok-soft);color:var(--ok)}
+.result.bad{background:var(--bad-soft);color:var(--bad)}
+.result.neutral{background:var(--soft);color:var(--fg)}
+.expl{border-top:1px dashed var(--line);margin-top:.8rem;padding-top:.6rem}
+.expl section{margin:.6rem 0}
+.expl h4{margin:.4rem 0 .2rem;font-size:.98rem}
+.pre{white-space:pre-wrap}
+.label-src{font-size:.78rem;border-radius:4px;padding:0 .35rem;margin-left:.35rem;vertical-align:middle}
+.label-src.orig{background:#e3eefb;color:#1d4f8a}
+.label-src.ai{background:#fbeede;color:#8a4b00}
+textarea{width:100%;min-height:10rem;padding:.7rem;border:1px solid var(--line);border-radius:8px;line-height:1.7;resize:vertical}
+input[type=text],input[type=number],select{padding:.3rem .5rem;border:1px solid var(--line);border-radius:8px;background:#fff;min-height:2.3rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.speechbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.5rem;background:var(--soft);border-radius:8px;margin:.5rem 0}
+.speechbar .lbl{font-size:.85rem;color:var(--muted);margin-right:.25rem}
+.navbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.progress{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:.3rem 0 .6rem}
+.progress > span{display:block;height:100%;background:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin:.5rem 0 1rem}
+.filters label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:.15rem}
+.list-item{border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;margin:.5rem 0}
+.list-item .stem-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details>summary{cursor:pointer}
+.points label{display:flex;gap:.5rem;align-items:flex-start;margin:.25rem 0}
+.points input{margin-top:.45rem;width:1.1rem;height:1.1rem}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#222;color:#fff;padding:.5rem 1rem;border-radius:8px;font-size:.92rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+#toast.show{opacity:.95}
+.kbd{font-family:ui-monospace,monospace;font-size:.8rem;border:1px solid var(--line);border-radius:4px;padding:0 .3rem;background:var(--soft)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){
+  :root{--fs:17px}
+  main{padding:.75rem .7rem 5rem}
+  header.top{position:static}
+  nav.menu{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.6rem}
+  nav.menu button{flex:0 0 auto}
+  .top-inner .small.muted{display:none}
+  .qbox{padding:.8rem}
+  .btn{padding:.3rem .7rem}
+}
+@media print{header.top,.speechbar,.navbar{display:none}}
+
+/* Focused layout */
+:root{--bg:#f5f6f8;--line:#dce1e7;--accent:#245b91;--radius:9px}
+header.top{position:sticky;top:0}.top-inner{max-width:none;padding:.45rem 1rem;flex-wrap:nowrap}.brand{font-size:1rem;text-align:left}
+.workspace{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 65px)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:1rem .75rem;position:sticky;top:65px;align-self:start;max-height:calc(100vh - 65px);overflow:auto}
+nav.menu{display:block;padding:0;max-width:none}.menu details{margin:.2rem 0 .65rem}.menu summary{font-size:.82rem;font-weight:700;color:var(--muted);padding:.3rem .5rem}.menu button{display:block;width:100%;text-align:left;border:0;border-radius:7px;padding:.55rem .65rem;margin:.15rem 0;white-space:normal}.menu button[aria-current=page]{background:var(--accent-soft);color:var(--accent);font-weight:700}.menu button:hover{background:var(--soft)}
+.workspace.collapsed{grid-template-columns:minmax(0,1fr)}.workspace.collapsed .sidebar{display:none}
+main{width:100%;max-width:960px;padding:1.2rem 1.65rem 4rem;min-width:0;margin:0 auto}.qbox{background:#fff;border:1px solid var(--line);padding:1.3rem 1.5rem;margin:.65rem 0}.stem{font-size:1.14rem;font-weight:600;line-height:1.85;margin:0 0 .8rem}.opt{border-width:1px;padding:.7rem .9rem;min-height:2.8rem}.opt .lab{min-width:1.7rem}.speechbar{background:none;padding:0;margin:.6rem 0;gap:.4rem}.speechbar .btn{border-color:transparent;background:var(--soft)}.speechbar details{font-size:.85rem}.qmeta{border-top:1px solid var(--line);padding-top:.7rem;margin-top:1rem;font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}.qmeta summary{font-weight:500}.qmeta .tags{margin:.5rem 0}.qmeta .tag{white-space:normal}.qmeta .notice{font-size:.85rem}.qtools{margin-top:.6rem;color:var(--muted);font-size:.85rem}.session-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem}.navbar{justify-content:space-between;gap:.65rem;margin-top:.9rem}.navbar .btn.primary{min-width:7rem}.nav-secondary{margin:.9rem 0;font-size:.85rem;color:var(--muted)}.nav-secondary .row{margin-top:.5rem}.start-panel{padding:1.25rem 1.4rem}.start-panel .row{margin-top:.8rem}.start-panel .btn{min-height:2.9rem}.start-panel .primary{font-weight:600}.overview{margin-top:1rem}.overview summary{color:var(--muted);font-size:.9rem}.qbox .expl{line-height:1.8}.self-assess{margin-top:.8rem}.sidebar-count{float:right;color:var(--muted);font-size:.8rem}.progress{background:#e3e8ee;height:5px}.top-inner #stopAll{font-size:.8rem}.top-inner .small.muted{display:none}
+@media(max-width:760px){.workspace{display:block}.sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:.55rem .75rem}.top-inner{gap:.25rem;padding:.35rem .55rem}.brand{font-size:.88rem}.top-inner .btn{padding:.2rem .4rem;font-size:.8rem}.top-inner #stopAll{display:none}main{padding:.8rem .65rem 3rem}.qbox{padding:1rem .85rem}.stem{font-size:1.05rem}.navbar .btn{flex:1}.workspace.collapsed .sidebar{display:none}.start-panel{padding:1rem}.start-panel .row .btn{flex:1}.session-head{font-size:.8rem}}
+@media print{.sidebar{display:none}.workspace{display:block}}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#245b91"></head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <button class="btn small" id="toggleMenu" type="button" aria-label="收合或展開選單" aria-controls="sidebar" aria-expanded="true">☰</button>
+    <button class="brand" id="brand" type="button">教育心理學互動題庫</button>
+    <span class="small muted">字級</span>
+    <button class="btn small" id="fsDown" type="button" aria-label="縮小字級">A−</button>
+    <button class="btn small" id="fsUp" type="button" aria-label="放大字級">A＋</button>
+    <button class="btn small" id="stopAll" type="button" title="停止朗讀（Esc）">⏹ 停止朗讀</button>
+  </div>
+</header>
+<div class="workspace" id="workspace"><aside class="sidebar" id="sidebar"><nav class="menu" id="menu" aria-label="主選單"></nav></aside><main id="app" tabindex="-1"></main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="question-bank">{
+  "schemaVersion": 1,
+  "bankVersion": "2026-12-13.3",
+  "chapters": [],
+  "questions": [],
+  "sourceInventory": []
+}</script>
+<script>
+
+"use strict";
+(function(){
+/* ================= 常數與工具 ================= */
+const STORE_KEY = 'edpsy-quiz-store';
+const STORE_VERSION = 1;
+const APP_VERSION = '2.0.0';
+const TYPE_LABEL = {'single-choice':'選擇題','multi-choice':'複選題','constructed-response':'非選擇題'};
+const RATING_LABEL = {full:'完全掌握',partial:'部分掌握',none:'尚未掌握'};
+const RESULT_LABEL = {correct:'答對',wrong:'答錯',pending:'待評',rated:'已自評',viewed:'未作答・看解答',skipped:'跳過',unscored:'不計分（待確認題）'};
+
+function $(sel,root){return (root||document).querySelector(sel);}
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  if(attrs){ for(const k in attrs){ const v = attrs[k];
+    if(v===null||v===undefined||v===false) continue;
+    if(k==='class') n.className=v;
+    else if(k==='text') n.textContent=v;
+    else if(k.startsWith('on') && typeof v==='function') n.addEventListener(k.slice(2),v);
+    else if(k==='value') n.value=v;
+    else if(k==='checked') n.checked=!!v;
+    else n.setAttribute(k, v===true?'':String(v));
+  }}
+  for(const kid of kids.flat(Infinity)){
+    if(kid===null||kid===undefined||kid===false) continue;
+    n.appendChild(typeof kid==='string'||typeof kid==='number' ? document.createTextNode(String(kid)) : kid);
+  }
+  return n;
+}
+function uid(p){ return (p||'id')+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8); }
+function nowISO(){ return new Date().toISOString(); }
+function fmtTime(iso){ if(!iso) return '—'; const d=new Date(iso); if(isNaN(d)) return '—';
+  const p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function pct(a,b){ return b? Math.round(a/b*1000)/10+'%' : '—'; }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function arr(x){ return Array.isArray(x)?x:(x===null||x===undefined||x===''?[]:[x]); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
+function sameSet(a,b){ a=[...a].sort(); b=[...b].sort(); return a.length===b.length && a.every((x,i)=>x===b[i]); }
+
+/* ================= 題庫 ================= */
+let EMBEDDED = {schemaVersion:1, bankVersion:'0', chapters:[], questions:[]};
+try{
+  const raw = $('#question-bank').textContent.trim();
+  if(raw && raw!=='/*__BANK__*/') EMBEDDED = JSON.parse(raw);
+}catch(e){ console.error('內嵌題庫解析失敗', e); EMBEDDED._error = String(e); }
+
+function validateBank(b){
+  const errs=[];
+  if(!b || typeof b!=='object') return ['不是 JSON 物件'];
+  if(!Array.isArray(b.questions)) errs.push('缺少 questions 陣列');
+  if(b.chapters!==undefined && !Array.isArray(b.chapters)) errs.push('chapters 必須是陣列');
+  (b.questions||[]).forEach((q,i)=>{
+    if(!q || typeof q.id!=='string' || !q.id) errs.push(`第 ${i+1} 題缺少 id`);
+    else if(!TYPE_LABEL[q.type]) errs.push(`${q.id}：不支援的題型 ${q.type}`);
+    else if(typeof q.stem!=='string') errs.push(`${q.id}：缺少題幹 stem`);
+    else if(q.type!=='constructed-response'){
+      if(!Array.isArray(q.options)||!q.options.length) errs.push(`${q.id}：選擇題缺少選項`);
+      else { const ids=new Set(q.options.map(o=>o.id)); arr(q.correctOptionIds).forEach(c=>{ if(!ids.has(c)) errs.push(`${q.id}：正解 ${c} 不在選項中`); }); }
+    }
+  });
+  return errs;
+}
+
+/* ================= 儲存 ================= */
+let storageOK = true, storageWarn = '';
+function freshStore(){ return {storeVersion:STORE_VERSION, createdAt:nowISO(), attempts:[], meta:{}, prefs:{fontSize:18, rate:1, voiceURI:'', enVoiceURI:'', useEnVoice:true, hideTags:true, shuffleOptions:false}, importedBank:{chapters:[],questions:[]}, bankHistory:[], lastBackupAt:null}; }
+function loadStore(){
+  let raw=null;
+  try{ raw = localStorage.getItem(STORE_KEY); }catch(e){ storageOK=false; storageWarn='此瀏覽器環境無法使用本機儲存（可能是私密瀏覽、預覽沙箱或已停用 Cookie）。本次作答在關閉頁面後不會保留，請改用一般視窗開啟，或常用「匯出備份」。'; return freshStore(); }
+  if(!raw) return freshStore();
+  try{
+    const s = JSON.parse(raw);
+    if(!s || typeof s!=='object' || !Array.isArray(s.attempts)) throw new Error('結構不符');
+    const f = freshStore();
+    s.prefs = Object.assign(f.prefs, s.prefs||{});
+    s.meta = s.meta||{}; s.importedBank = s.importedBank||{chapters:[],questions:[]}; s.bankHistory = s.bankHistory||[];
+    s.storeVersion = STORE_VERSION;
+    return s;
+  }catch(e){
+    const bk = STORE_KEY+'-corrupt-'+Date.now();
+    try{ localStorage.setItem(bk, raw); }catch(_){}
+    storageWarn = '偵測到本機學習紀錄損毀，已另存原始資料（'+bk+'）並以空白紀錄開始。如有先前匯出的備份，可在「備份與設定」匯入。';
+    return freshStore();
+  }
+}
+let store = loadStore();
+function save(){
+  if(!storageOK) return false;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); return true; }
+  catch(e){ storageWarn='儲存失敗（可能是空間已滿或瀏覽器限制）。請立即到「備份與設定」匯出備份。'; showStorageWarn(); return false; }
+}
+function showStorageWarn(){ const w=$('#storageWarn'); if(w){ w.textContent=storageWarn; w.hidden=!storageWarn; } }
+
+/* 合併題庫：內嵌題庫 + 使用者匯入的題庫（同 ID 以 revision 較新者為準） */
+let BANK = {chapters:[], questions:[], byId:new Map()};
+function sourceRank(q){return q.origin==='textbook'?(q.type==='constructed-response'?2:q.sourceCategory==='自我檢核'?0:1):(q.type==='constructed-response'?4:3);}
+function ready(q){return q.reviewStatus!=='needs-review';}
+function sourceMatches(q,src){return !src||src==='all'||(src==='book'?q.origin==='textbook':src==='class'?q.origin!=='textbook':src==='bookcr'?q.origin==='textbook'&&!isChoice(q):q.origin==='textbook'&&q.sourceCategory===src);}
+function buildBank(){
+  const qmap = new Map(); const cmap = new Map();
+  const addCh = c=>{ if(c && c.id && !cmap.has(c.id)) cmap.set(c.id, c); else if(c&&c.id){ cmap.set(c.id, Object.assign({}, cmap.get(c.id), c)); } };
+  (EMBEDDED.chapters||[]).forEach(addCh);
+  (store.importedBank.chapters||[]).forEach(addCh);
+  const addQ = (q,origin)=>{ const old=qmap.get(q.id); if(!old || (q.revision||1) > (old.revision||1)) qmap.set(q.id, Object.assign({}, q, {_from:origin})); };
+  (EMBEDDED.questions||[]).forEach(q=>addQ(q,'embedded'));
+  (store.importedBank.questions||[]).forEach(q=>addQ(q,'imported'));
+  const qs=[...qmap.values()];
+  qs.forEach(q=>{ if(q.chapterId && !cmap.has(q.chapterId)) cmap.set(q.chapterId,{id:q.chapterId, number:q.chapterNumber??null, title:q.chapterTitle||'（章名待核）'}); });
+  const chapters=[...cmap.values()].sort((a,b)=>{ const an=a.number??9999, bn=b.number??9999; return an-bn || String(a.id).localeCompare(String(b.id)); });
+  const chOrder = new Map(chapters.map((c,i)=>[c.id,i]));
+  qs.sort((a,b)=> (chOrder.get(a.chapterId)??9999)-(chOrder.get(b.chapterId)??9999) || sourceRank(a)-sourceRank(b) || (a.origin==='textbook'&&b.origin==='textbook'?Math.min(...arr(a.source?.questionPages))-Math.min(...arr(b.source?.questionPages)) || a.id.localeCompare(b.id,undefined,{numeric:true}):(a.originalOrder??9999)-(b.originalOrder??9999)) || a.id.localeCompare(b.id));
+  BANK = {chapters, questions:qs, byId:new Map(qs.map(q=>[q.id,q]))};
+}
+buildBank();
+function chapterOf(q){ return BANK.chapters.find(c=>c.id===q.chapterId) || {id:q.chapterId, number:q.chapterNumber??null, title:q.chapterTitle||'章次待核'}; }
+function chapterName(c){ if(!c) return '章次待核'; return (c.number!==null && c.number!==undefined ? `第${c.number}章${c.numberStatus==='inferred'?'（章號推定）':''} ` : '【章次待核】') + (c.title||''); }
+function isChoice(q){ return q.type!=='constructed-response'; }
+function isScorable(q){ return q.reviewStatus!=='needs-review'; }
+function theoriesOf(qs){ const s=new Set(); qs.forEach(q=>{ if(q.theoryCategory) s.add(q.theoryCategory); }); return [...s].sort(); }
+
+/* ================= 作答紀錄與錯題狀態（由作答紀錄推導） ================= */
+function meta(qid){ return store.meta[qid] || (store.meta[qid]={}); }
+function attemptsOf(qid){ return store.attempts.filter(a=>a.questionId===qid); }
+function qState(qid){
+  const atts = attemptsOf(qid).slice().sort((a,b)=>a.timestamp.localeCompare(b.timestamp));
+  const m = store.meta[qid]||{};
+  const st = {total:0, wrongCount:0, correctCount:0, streak:0, lastAt:null, lastResult:null, lastAnswer:null, lastRating:null, pending:false, viewed:false, unsure:false, everScored:false, firstResult:null};
+  for(const a of atts){
+    st.lastAt=a.timestamp;
+    if(a.result==='viewed'||a.result==='skipped'){ st.viewed=true; continue; }
+    st.total++; st.lastResult=a.result; st.lastAnswer=a.answer;
+    if(a.unsure) st.unsure=true;
+    if(a.result==='correct'){ st.correctCount++; st.streak++; st.everScored=true; if(!st.firstResult) st.firstResult='correct'; }
+    else if(a.result==='wrong'){ st.wrongCount++; st.streak=0; st.everScored=true; if(!st.firstResult) st.firstResult='wrong'; }
+    else if(a.result==='rated'){
+      st.lastRating=a.selfRating; st.everScored=true;
+      if(a.selfRating==='full'){ st.streak++; } else { st.wrongCount++; st.streak=0; }
+    }
+  }
+  const lastReal = atts.filter(a=>a.result!=='viewed'&&a.result!=='skipped').pop();
+  st.pending = !!(lastReal && lastReal.result==='pending');
+  st.inBook = st.wrongCount>0 || st.unsure || !!m.manualAdd;
+  st.mastered = st.inBook && st.streak>=2;
+  st.status = !atts.length ? 'new' : st.pending ? 'pending' : (st.total===0 ? 'viewed' : (st.mastered ? 'mastered' : (st.inBook ? 'review' : 'ok')));
+  return st;
+}
+function recordAttempt(q, data){
+  const a = Object.assign({attemptId:uid('att'), questionId:q.id, revision:q.revision||1, sessionId:SESSION?SESSION.id:'none', mode:SESSION?SESSION.mode:'practice', timestamp:nowISO()}, data);
+  if(store.attempts.some(x=>x.attemptId===a.attemptId)) return null;
+  store.attempts.push(a); save(); return a;
+}
+
+/* ================= 語音朗讀 ================= */
+const Speech = (function(){
+  const ok = typeof window.speechSynthesis!=='undefined' && typeof window.SpeechSynthesisUtterance!=='undefined';
+  let voices=[];
+  function loadVoices(){ if(!ok) return; voices = speechSynthesis.getVoices()||[]; const s=$('#voiceSel'); if(s) fillVoiceSelect(); }
+  if(ok){ loadVoices(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices); else speechSynthesis.onvoiceschanged=loadVoices; }
+  function zhVoices(){ return voices.filter(v=>/^zh/i.test(v.lang)); }
+  function enVoices(){ return voices.filter(v=>/^en/i.test(v.lang)); }
+  function pickZh(){ const p=store.prefs.voiceURI; return voices.find(v=>v.voiceURI===p) || voices.find(v=>/zh[-_]TW/i.test(v.lang)) || voices.find(v=>/zh[-_](HK|Hant)/i.test(v.lang)) || zhVoices()[0] || null; }
+  function pickEn(){ const p=store.prefs.enVoiceURI; return voices.find(v=>v.voiceURI===p) || voices.find(v=>/en[-_]US/i.test(v.lang)) || enVoices()[0] || null; }
+  function segments(text){
+    if(!store.prefs.useEnVoice) return [{t:text,en:false}];
+    const re=/[A-Za-z][A-Za-z0-9'’.\-&\s]*[A-Za-z0-9.]|[A-Za-z]/g; const out=[]; let last=0, m;
+    while((m=re.exec(text))){ const w=m[0]; if(!/[A-Za-z]{2,}/.test(w)) continue; if(m.index>last) out.push({t:text.slice(last,m.index),en:false}); out.push({t:w,en:true}); last=m.index+w.length; }
+    if(last<text.length) out.push({t:text.slice(last),en:false});
+    return out.filter(s=>s.t.trim());
+  }
+  let gen=0;
+  function speak(text){
+    if(!ok){ toast('此瀏覽器不支援語音朗讀（speechSynthesis）。建議改用最新版 Chrome、Edge 或 Safari。'); return false; }
+    text = String(text||'').replace(/\s+/g,' ').trim();
+    if(!text){ toast('沒有可朗讀的內容'); return false; }
+    stop(); const my=++gen;
+    if(!voices.length) loadVoices();
+    const zh=pickZh(), en=pickEn();
+    if(!zh) toast('找不到中文語音，將使用瀏覽器預設聲音；可到系統設定安裝中文（台灣）語音。');
+    const segs = segments(text);
+    // Chrome 需在 cancel 後稍候再 speak，避免第一句被吞掉
+    setTimeout(()=>{ if(my!==gen) return;
+      segs.forEach(s=>{ const u=new SpeechSynthesisUtterance(s.t); const v = s.en && en ? en : zh;
+        if(v){ u.voice=v; u.lang=v.lang; } else u.lang = s.en?'en-US':'zh-TW';
+        u.rate = Number(store.prefs.rate)||1; u.onerror=e=>{ if(e.error!=='canceled' && e.error!=='interrupted') toast('朗讀發生錯誤：'+e.error); };
+        speechSynthesis.speak(u); });
+    }, 60);
+    return true;
+  }
+  function stop(){ if(ok){ gen++; try{ speechSynthesis.cancel(); }catch(e){} } }
+  function pause(){ if(!ok) return toast('此瀏覽器不支援語音朗讀'); if(speechSynthesis.speaking && !speechSynthesis.paused){ speechSynthesis.pause(); toast('已暫停'); } else toast('目前沒有正在朗讀的內容'); }
+  function resume(){ if(!ok) return toast('此瀏覽器不支援語音朗讀'); if(speechSynthesis.paused){ speechSynthesis.resume(); toast('繼續朗讀'); } else toast('目前沒有暫停中的朗讀'); }
+  return {ok, speak, stop, pause, resume, get voices(){return voices;}, zhVoices, enVoices, pickZh, pickEn};
+})();
+function fillVoiceSelect(){
+  const s=$('#voiceSel'), e=$('#enVoiceSel'); if(!s) return;
+  s.textContent=''; const zh=Speech.zhVoices(); const cur=Speech.pickZh();
+  if(!zh.length) s.appendChild(el('option',{value:''},'（未偵測到中文語音，使用預設）'));
+  zh.forEach(v=>s.appendChild(el('option',{value:v.voiceURI, selected:cur&&cur.voiceURI===v.voiceURI},`${v.name}（${v.lang}）`)));
+  if(e){ e.textContent=''; const en=Speech.enVoices(); const ce=Speech.pickEn();
+    if(!en.length) e.appendChild(el('option',{value:''},'（未偵測到英文語音）'));
+    en.forEach(v=>e.appendChild(el('option',{value:v.voiceURI, selected:ce&&ce.voiceURI===v.voiceURI},`${v.name}（${v.lang}）`))); }
+}
+
+/* 朗讀文字組合 */
+function optionLabelText(o){ return `${o.label?('選項'+o.label+'，'):''}${o.text}`; }
+function speakTextStem(q){ return [q.stem, ...arr(q.subquestions).map(s=>typeof s==='string'?s:`${s.label||''} ${s.text||''}`)].join('。'); }
+function speakTextOptions(q,opts){ return (opts||q.options||[]).map(optionLabelText).join('。'); }
+function speakTextExplanation(q){
+  const parts=[];
+  if(isChoice(q)){ const c=(q.options||[]).filter(o=>arr(q.correctOptionIds).includes(o.id)); parts.push('正確答案：'+(c.length?c.map(o=>`${o.label} ${o.text}`).join('、'):(q.originalAnswer||'來源未提供'))); }
+  else if(q.referenceAnswer||q.originalAnswer) parts.push('參考答案：'+(q.referenceAnswer||q.originalAnswer));
+  if(q.originalExplanation) parts.push('解析：'+q.originalExplanation);
+  if(isChoice(q) && q.optionExplanations){ (q.options||[]).forEach(o=>{ const t=q.optionExplanations[o.id]; if(t) parts.push(`選項${o.label}：${t}`); }); }
+  if(arr(q.answerPoints).length) parts.push('答題要點：'+arr(q.answerPoints).join('；'));
+  if(q.supplementalExplanation) parts.push('補充說明：'+q.supplementalExplanation);
+  return parts.join('。');
+}
+
+/* ================= 路由與版面 ================= */
+const VIEWS = [
+  ['home','首頁'],['chapters','章節練習'],['choice','選擇題'],['constructed','非選擇題'],['mistakes','我的錯題本'],['exam','綜合模擬考'],['history','學習歷程'],['sources','題庫清冊'],['settings','備份與設定']
+];
+let CURRENT='home';
+let SESSION=null; // {id, mode, qids, idx, title, exam:{answers:{}, submitted:false}, back}
+const menuOpen={practice:true, source:false, review:false, catalog:false, other:false};
+function persistSession(){if(SESSION&&SESSION.mode!=='exam'&&!SESSION.finished){store.resumeSession=JSON.parse(JSON.stringify(SESSION));save();}}
+function resumeSession(){const r=store.resumeSession;if(!r||!r.qids?.length)return toast('尚無未完成的練習');if(r.qids.some(id=>!BANK.byId.has(id)||!ready(BANK.byId.get(id))))return toast('部分題目未匯入或待核對，請先匯入原題庫');SESSION=JSON.parse(JSON.stringify(r));SESSION.idx=Math.min(SESSION.idx,SESSION.qids.length-1);go('session');}
+function startSource(src,random,type='all',mistakes=false){let qs=BANK.questions.filter(q=>ready(q)&&sourceMatches(q,src)&&(type==='all'||(type==='choice')===isChoice(q))&&(!mistakes||(qState(q.id).inBook&&!qState(q.id).mastered)));if(random)qs=shuffle(qs);startSession(qs.map(q=>q.id),mistakes?'mistake':'practice',(mistakes?'錯題・':'')+(src==='book'?'課本':src==='class'?'同學題庫':src==='bookcr'?'課本非選題':src)+(random?'・隨機':'・依序'),mistakes?'mistakes':'home');if(window.matchMedia('(max-width:760px)').matches)setSidebar(false);}
+function startAll(random,type='all',mistakes=false){
+  let qs=BANK.questions.filter(q=>ready(q)&&(type==='all'||(type==='choice')===isChoice(q))&&(!mistakes||(qState(q.id).inBook&&!qState(q.id).mastered)));
+  if(!qs.length) return toast(mistakes?'目前沒有待複習錯題':'目前沒有符合的題目');
+  if(random) qs=shuffle(qs);
+  if(SESSION&&SESSION.mode==='exam'&&!SESSION.exam.submitted&&!confirm('離開尚未交卷的模擬考？'))return;
+  const back=mistakes?'mistakes':type==='choice'?'choice':type==='constructed'?'constructed':'home';
+  startSession(qs.map(q=>q.id),mistakes?'mistake':'practice',(mistakes?'錯題重練':type==='choice'?'全部選擇題':type==='constructed'?'全部非選擇題':'全部章節')+(random?'・隨機':'・依序'),back);
+  if(window.matchMedia('(max-width:760px)').matches) setSidebar(false);
+}
+function setSidebar(open){$('#workspace').classList.toggle('collapsed',!open);$('#toggleMenu').setAttribute('aria-expanded',String(open));}
+function renderMenu(){
+ const m=$('#menu');m.textContent='';
+ const group=(key,label,items)=>{const d=el('details',{open:menuOpen[key]},el('summary',null,label));d.addEventListener('toggle',()=>{menuOpen[key]=d.open;});items.forEach(([label,fn,active,count])=>d.appendChild(el('button',{type:'button','aria-current':active?'page':null,onclick:fn},label,count!==undefined?el('span',{class:'sidebar-count'},count):null)));m.appendChild(d);};
+ const active=k=>CURRENT===k||(CURRENT==='session'&&SESSION&&SESSION.back===k);
+ m.appendChild(el('button',{type:'button','aria-current':CURRENT==='home'?'page':null,onclick:()=>go('home')},'首頁'));
+ group('practice','全部章節練習', [['依章節順序',()=>startAll(false),CURRENT==='session'&&SESSION&&SESSION.title==='全部章節・依序'],['隨機出題',()=>startAll(true),CURRENT==='session'&&SESSION&&SESSION.title==='全部章節・隨機'],['全部選擇題',()=>go('choice'),active('choice')],['全部非選擇題',()=>go('constructed'),active('constructed')],['繼續上次練習',resumeSession,false]]);
+ group('source','依題目來源練習',[['課本全部題目',()=>go('source','book'),false],['課本自我檢核',()=>go('source','自我檢核'),false],['課本教師檢定練習',()=>go('source','教師檢定考試練習'),false],['課本非選擇題',()=>go('source','bookcr'),false],['同學課堂討論',()=>go('source','class'),false]]);
+ group('review','錯題與複習', [['我的錯題本',()=>go('mistakes'),active('mistakes'),BANK.questions.filter(q=>{const st=qState(q.id);return st.inBook&&!st.mastered;}).length],['錯題依序重練',()=>startAll(false,'all',true),false],['錯題隨機重練',()=>startAll(true,'all',true),false],['課本錯題',()=>startSource('book',false,'all',true),false],['同學錯題',()=>startSource('class',false,'all',true),false],['選擇題錯題',()=>startAll(false,'choice',true),false],['非選擇題錯題',()=>startAll(false,'constructed',true),false]]);
+ group('catalog','章節與理論',[['依章節／理論／學者／概念查詢',()=>go('catalog'),active('catalog')],['收藏與筆記',()=>go('catalog','saved'),false]]);
+ group('other','其他功能', [['綜合模擬考',()=>go('exam'),active('exam')],['學習歷程',()=>go('history'),active('history')],['題庫清冊',()=>go('sources'),active('sources')],['備份與設定',()=>go('settings'),active('settings')]]);
+}
+function go(view, arg){
+  Speech.stop();
+  if(view!=='session' && SESSION && SESSION.mode==='exam' && !SESSION.exam.submitted && CURRENT==='session'){
+    if(!confirm('模擬考尚未交卷，離開後本次考試作答不會保存。確定離開？')) return;
+  }
+  if(view!=='session'){persistSession();SESSION=null;}
+  CURRENT=view; renderMenu();
+  const app=$('#app'); app.textContent='';
+  app.appendChild(el('div',{id:'storageWarn',class:'notice bad',role:'alert',hidden:!storageWarn},storageWarn));
+  (RENDER[view]||RENDER.home)(app, arg);
+  if(view==='session')persistSession();
+  window.scrollTo(0,0);
+}
+function applyFont(){ document.documentElement.style.setProperty('--fs', (store.prefs.fontSize||18)+'px'); }
+
+/* ================= 篩選 ================= */
+function filterQuestions(f){
+  return BANK.questions.filter(q=>{
+    if(f.chapter && f.chapter!=='all' && q.chapterId!==f.chapter) return false;
+    if(f.type==='choice' && !isChoice(q)) return false;
+    if(f.type==='constructed' && isChoice(q)) return false;
+    if(f.theory && f.theory!=='all' && q.theoryCategory!==f.theory) return false;
+    if(f.status && f.status!=='all'){ const s=qState(q.id);
+      if(f.status==='new' && s.status!=='new') return false;
+      if(f.status==='done' && s.status==='new') return false;
+      if(f.status==='wrong' && !(s.wrongCount>0)) return false;
+      if(f.status==='pending' && !s.pending) return false;
+      if(f.status==='viewed' && s.status!=='viewed') return false; }
+    if(f.minWrong && qState(q.id).wrongCount < f.minWrong) return false;
+    if(f.fav && !(store.meta[q.id]&&store.meta[q.id].favorite)) return false;
+    return true;
+  });
+}
+function filterBar(state, opts, onChange){
+  const wrap=el('div',{class:'filters'});
+  const mk=(label,key,options)=>{ const s=el('select',{'aria-label':label,onchange:e=>{state[key]=e.target.value; onChange();}}, options.map(([v,t])=>el('option',{value:v,selected:String(state[key])===String(v)},t))); wrap.appendChild(el('label',null,label,s)); };
+  if(opts.chapter!==false) mk('章節','chapter',[['all','全部章節'],...BANK.chapters.map(c=>[c.id,chapterName(c)])]);
+  if(opts.type!==false) mk('題型','type',[['all','全部題型'],['choice','選擇題'],['constructed','非選擇題']]);
+  mk('理論取向','theory',[['all','全部理論'],...theoriesOf(BANK.questions).map(t=>[t,t])]);
+  if(opts.status!==false) mk('作答狀態','status',[['all','全部'],['new','未作答'],['done','已作答'],['wrong','曾答錯／未掌握'],['pending','待評'],['viewed','未作答・僅看解答']]);
+  mk('答錯次數','minWrong',[[0,'不限'],[1,'≥1 次'],[2,'≥2 次'],[3,'≥3 次']]);
+  const fav=el('input',{type:'checkbox',checked:state.fav,onchange:e=>{state.fav=e.target.checked; onChange();}});
+  wrap.appendChild(el('label',{style:'flex-direction:row;align-items:center;gap:.3rem'},fav,'只看收藏'));
+  return wrap;
+}
+function startButtons(getQs, mode, title, back){
+  const n=el('input',{type:'number',min:1,value:'',placeholder:'全部','aria-label':'指定題數',style:'width:6rem'});
+  const start=(random)=>{ let qs=getQs(); if(!qs.length){ toast('沒有符合條件的題目'); return; }
+    if(random) qs=shuffle(qs); const k=parseInt(n.value,10); if(k>0) qs=qs.slice(0,k);
+    startSession(qs.map(q=>q.id), mode, title, back); };
+  return el('div',{class:'row'},
+    el('button',{class:'btn primary',type:'button',onclick:()=>start(false)},'依原順序練習'),
+    el('button',{class:'btn',type:'button',onclick:()=>start(true)},'隨機出題'),
+    el('label',{class:'small muted'},'題數 ',n));
+}
+function questionList(qs, opts){
+  opts=opts||{};
+  const box=el('div');
+  if(!qs.length){ box.appendChild(el('p',{class:'muted'},BANK.questions.length?'沒有符合條件的題目。':'題庫目前沒有題目。')); return box; }
+  qs.forEach((q,i)=>{ const s=qState(q.id); const m=store.meta[q.id]||{};
+    box.appendChild(el('div',{class:'list-item'},
+      el('div',{class:'tags'}, el('span',{class:'tag'},chapterName(chapterOf(q))), el('span',{class:'tag'},TYPE_LABEL[q.type]),
+        q.originalQuestionNumber?el('span',{class:'tag'},q.originalQuestionNumber):q.originalOrder!=null?el('span',{class:'tag'},'原題序 '+q.originalOrder):null,
+        q.reviewStatus==='needs-review'?el('span',{class:'tag warn'},'待確認'):null,
+        statusTag(s), m.favorite?el('span',{class:'tag'},'★ 收藏'):null,
+        s.wrongCount?el('span',{class:'tag bad'},`錯 ${s.wrongCount} 次`):null),
+      el('div',{class:'stem-preview'},q.stem),
+      opts.extra?opts.extra(q,s,m):null,
+      el('div',{class:'row',style:'margin-top:.4rem'}, el('button',{class:'btn small',type:'button',onclick:()=>startSession(qs.map(x=>x.id), opts.mode||'practice', opts.title||'練習', opts.back||CURRENT, i)},'從這題開始'))
+    )); });
+  return box;
+}
+function statusTag(s){
+  const map={new:['未作答',''],pending:['待評','warn'],viewed:['僅看解答','warn'],mastered:['已掌握','ok'],review:['待複習','bad'],ok:['已作答','ok']};
+  const [t,c]=map[s.status]||['',''];
+  return el('span',{class:'tag '+c},t);
+}
+
+/* ================= 各頁面 ================= */
+const RENDER={};
+function focusedStart(app,type='all'){
+ const qs=BANK.questions.filter(q=>ready(q)&&(type==='all'||(type==='choice')===isChoice(q)));
+ const title=type==='choice'?'選擇題練習':type==='constructed'?'非選擇題練習':'開始練習';
+ const wrong=BANK.questions.filter(q=>{const st=qState(q.id);return st.inBook&&!st.mastered;}).length;
+ app.appendChild(el('h1',null,title));
+ if(!qs.length&&type==='all')app.appendChild(el('div',{class:'notice info'},'首次使用：請匯入私人題庫 JSON。',el('button',{class:'btn',onclick:()=>go('settings')},'匯入題庫')));
+ if(store.resumeSession)app.appendChild(el('button',{class:'btn',onclick:resumeSession},'繼續上次練習'));
+ if(EMBEDDED._error) app.appendChild(el('div',{class:'notice bad'},'題庫解析失敗：'+EMBEDDED._error));
+ app.appendChild(el('div',{class:'card start-panel'},el('strong',null,'全部章節'),el('p',{class:'small muted'},`${qs.length} 題｜從最前面章節一路練到最後，不必切換章節。`),
+ el('div',{class:'row'},el('button',{class:'btn primary',disabled:!qs.length,onclick:()=>startAll(false,type)},'依序開始'),el('button',{class:'btn',disabled:!qs.length,onclick:()=>startAll(true,type)},'隨機練習'))));
+ if(type==='all') app.appendChild(el('div',{class:'card start-panel',style:'margin-top:.8rem'},el('strong',null,'錯題複習'),el('p',{class:'small muted'},`目前待複習 ${wrong} 題（含選擇題與非選題）`),el('div',{class:'row'},el('button',{class:'btn',disabled:!wrong,onclick:()=>startAll(false,'all',true)},'依序重練錯題'),el('button',{class:'btn',onclick:()=>go('mistakes')},'開啟錯題本'))));
+ const overview=el('details',{class:'overview'},el('summary',null,'查看章節與題數')); BANK.chapters.forEach(c=>{const n=qs.filter(q=>q.chapterId===c.id).length;overview.appendChild(el('div',{class:'small',style:'padding:.35rem 0'},`${chapterName(c)}｜${n} 題${n?'':'（尚無題目）'}`));});app.appendChild(overview);
+ if(type==='constructed')app.appendChild(el('p',{class:'small muted'},'非選擇題提交後可查看參考答案，再自行評量掌握程度。'));
+}
+RENDER.home=app=>focusedStart(app);
+RENDER.source=(app,src)=>{const qs=BANK.questions.filter(q=>ready(q)&&sourceMatches(q,src));app.appendChild(el('h1',null,src==='book'?'課本全部題目':src==='class'?'同學課堂討論':src==='bookcr'?'課本非選擇題':src));app.appendChild(el('p',{class:'muted'},`${qs.length} 題，跨章節連續作答`));app.appendChild(el('div',{class:'row'},el('button',{class:'btn primary',disabled:!qs.length,onclick:()=>startSource(src,false)},'依序開始'),el('button',{class:'btn',disabled:!qs.length,onclick:()=>startSource(src,true)},'隨機練習')));};
+RENDER.catalog=(app,mode)=>{app.appendChild(el('h1',null,mode==='saved'?'收藏與筆記':'章節與理論查詢'));const out=el('div');const state={chapter:'all',type:'all',theory:'all',status:'all',minWrong:0,fav:false};let query='';const get=()=>filterQuestions(state).filter(q=>ready(q)&&(mode!=='saved'||meta(q.id).favorite||meta(q.id).note)&&(!query||[q.stem,q.theoryCategory,q.theoryName,...arr(q.theorists),...arr(q.keyConcepts)].join(' ').toLowerCase().includes(query.toLowerCase())));const refresh=()=>{out.textContent='';const qs=get();out.appendChild(el('p',{class:'small muted'},`共 ${qs.length} 題`));out.appendChild(startButtons(get,'practice','篩選練習','catalog'));out.appendChild(questionList(qs,{back:'catalog',extra:(q,st,m)=>m.note?el('p',{class:'small pre'},m.note):null}));};app.appendChild(filterBar(state,{},refresh));app.appendChild(el('input',{type:'text',placeholder:'搜尋理論、學者、核心概念或題幹',style:'width:100%',oninput:e=>{query=e.target.value;refresh();}}));app.appendChild(out);refresh();};
+RENDER.chapters=app=>RENDER.catalog(app);
+RENDER.choice=app=>focusedStart(app,'choice');
+RENDER.constructed=app=>focusedStart(app,'constructed');
+
+RENDER.mistakes=function(app){
+  app.appendChild(el('h1',null,'我的錯題本'));
+  app.appendChild(el('p',{class:'small muted'},'選擇題答錯、非選題自評「部分掌握／尚未掌握」、勾選「答對但不熟」或手動加入的題目會自動列入。連續兩次答對或完全掌握後標為「已掌握」，移出待複習但保留歷史；再錯會重新列入。'));
+  const state={view:'review',type:'all',chapter:'all',theory:'all',sort:'order',source:'all'};
+  const box=el('div');
+  const tabs=el('div',{class:'row',role:'tablist'});
+  const tabDefs=[['review','待複習'],['mastered','已掌握'],['pending','待評'],['viewed','未作答／跳過'],['all','全部錯題紀錄']];
+  const get=()=>{
+    let qs=BANK.questions.filter(q=>{ const s=qState(q.id);
+      if(state.view==='review') return s.inBook && !s.mastered;
+      if(state.view==='mastered') return s.mastered;
+      if(state.view==='pending') return s.pending;
+      if(state.view==='viewed') return s.viewed && s.total===0;
+      return s.inBook; });
+    qs=qs.filter(q=>ready(q)&&sourceMatches(q,state.source)&&(state.type==='all'||(state.type==='choice')===isChoice(q)) && (state.chapter==='all'||q.chapterId===state.chapter) && (state.theory==='all'||q.theoryCategory===state.theory));
+    if(state.sort==='wrong') qs.sort((a,b)=>qState(b.id).wrongCount-qState(a.id).wrongCount);
+    else if(state.sort==='recent') qs.sort((a,b)=>String(qState(b.id).lastAt).localeCompare(String(qState(a.id).lastAt)));
+    return qs; };
+  const refresh=()=>{
+    tabs.textContent=''; tabDefs.forEach(([k,t])=>tabs.appendChild(el('button',{class:'btn small',type:'button',role:'tab','aria-selected':state.view===k?'true':'false','aria-pressed':state.view===k?'true':'false',onclick:()=>{state.view=k;refresh();}},t)));
+    box.textContent=''; const qs=get();
+    box.appendChild(el('p',{class:'small muted'},`共 ${qs.length} 題`));
+    box.appendChild(el('div',{class:'row'},
+      el('button',{class:'btn primary',type:'button',disabled:!qs.length,onclick:()=>startSession(qs.map(q=>q.id),'mistake','錯題重練','mistakes')},'全部重練'),
+      el('button',{class:'btn',type:'button',disabled:!qs.length,onclick:()=>startSession(shuffle(qs).map(q=>q.id),'mistake','錯題隨機重練','mistakes')},'隨機重練'),
+      el('button',{class:'btn',type:'button',disabled:!qs.length,onclick:()=>startSession(qs.slice().sort((a,b)=>qState(b.id).wrongCount-qState(a.id).wrongCount).map(q=>q.id),'mistake','錯題重練（錯最多優先）','mistakes')},'優先錯最多')));
+    box.appendChild(el('details',{class:'overview'},el('summary',null,'查看錯題清單'),questionList(qs,{mode:'mistake',title:'錯題重練',back:'mistakes',extra:(q,s,m)=>el('div',{class:'small'},
+      el('div',{class:'muted'},`總作答 ${s.total}・答錯／未掌握 ${s.wrongCount}・連續正確／掌握 ${s.streak}・最近 ${fmtTime(s.lastAt)}`+(s.lastRating?`・最近自評 ${RATING_LABEL[s.lastRating]}`:'')),
+      lastAnswerLine(q,s),
+      m.note?el('div',{class:'pre'},'📝 筆記：'+m.note):null)})));
+  };
+  const fb=el('div',{class:'filters'});
+  const mk=(label,key,options)=>{ fb.appendChild(el('label',null,label,el('select',{onchange:e=>{state[key]=e.target.value;refresh();}},options.map(([v,t])=>el('option',{value:v,selected:state[key]===v},t))))); };
+  mk('題型','type',[['all','全部'],['choice','選擇題'],['constructed','非選擇題']]);
+  mk('來源','source',[['all','全部來源'],['book','課本'],['class','同學']]);
+  mk('章節','chapter',[['all','全部章節'],...BANK.chapters.map(c=>[c.id,chapterName(c)])]);
+  mk('理論','theory',[['all','全部理論'],...theoriesOf(BANK.questions).map(t=>[t,t])]);
+  mk('排序','sort',[['wrong','錯誤次數多→少'],['recent','最近作答'],['order','章節原順序']]);
+  app.appendChild(tabs); app.appendChild(el('details',{class:'overview'},el('summary',null,'進階篩選'),fb)); app.appendChild(box);
+  app.appendChild(el('h2',null,'手動加入錯題'));
+  const sel=el('select',{'aria-label':'選擇題目',style:'max-width:100%'}, BANK.questions.filter(q=>!qState(q.id).inBook).map(q=>el('option',{value:q.id},`${chapterName(chapterOf(q))}｜${TYPE_LABEL[q.type]}｜${q.stem.slice(0,40)}`)));
+  app.appendChild(el('div',{class:'row'},sel,el('button',{class:'btn',type:'button',onclick:()=>{ if(!sel.value) return; meta(sel.value).manualAdd=nowISO(); save(); toast('已加入錯題本'); go('mistakes'); }},'加入錯題本')));
+  refresh();
+};
+function lastAnswerLine(q,s){
+  if(!s.lastAnswer) return null;
+  if(isChoice(q)){ const ids=arr(s.lastAnswer); const lab=(q.options||[]).filter(o=>ids.includes(o.id)).map(o=>o.label).join('、');
+    return el('div',null,`我最近的答案：${lab||'—'}（${RESULT_LABEL[s.lastResult]||''}）`); }
+  return el('div',{class:'muted'},'最近作答：'+String(s.lastAnswer).slice(0,60)+(String(s.lastAnswer).length>60?'…':''));
+}
+
+/* ---------- 模擬考 ---------- */
+RENDER.exam=function(app){
+  app.appendChild(el('h1',null,'綜合模擬考'));
+  app.appendChild(el('p',{class:'small muted'},'考試中不顯示答案、解析與正誤，交卷後才可查看。選擇題自動計分（待確認題不計分）；非選題於交卷後自評。'));
+  if(!BANK.questions.length){ app.appendChild(el('div',{class:'notice'},'題庫尚無題目，無法建立模擬考。')); return; }
+  const chBox=el('div',{class:'row'});
+  BANK.chapters.forEach(c=>{ const n=BANK.questions.filter(q=>q.chapterId===c.id).length; chBox.appendChild(el('label',{class:'small',style:'display:flex;gap:.3rem;align-items:center;border:1px solid var(--line);border-radius:8px;padding:.2rem .5rem'},el('input',{type:'checkbox',value:c.id,checked:n>0,disabled:!n}),`${chapterName(c)}（${n}）`)); });
+  const type=el('select',null,el('option',{value:'all'},'選擇＋非選'),el('option',{value:'choice'},'只考選擇題'),el('option',{value:'constructed'},'只考非選擇題'));
+  const count=el('input',{type:'number',min:1,value:20,style:'width:6rem'});
+  const order=el('select',null,el('option',{value:'random'},'隨機抽題'),el('option',{value:'order'},'依章節原順序'));
+  app.appendChild(el('h2',null,'選擇範圍')); app.appendChild(chBox);
+  app.appendChild(el('div',{class:'filters'},el('label',null,'題型',type),el('label',null,'題數',count),el('label',null,'出題方式',order)));
+  app.appendChild(el('button',{class:'btn primary',type:'button',onclick:()=>{
+    const chs=[...chBox.querySelectorAll('input:checked')].map(i=>i.value);
+    let qs=BANK.questions.filter(q=>chs.includes(q.chapterId) && (type.value==='all'||(type.value==='choice')===isChoice(q)));
+    if(!qs.length) return toast('沒有符合條件的題目');
+    if(order.value==='random') qs=shuffle(qs);
+    const k=parseInt(count.value,10); if(k>0) qs=qs.slice(0,k);
+    if(order.value==='random'){ const idx=new Map(BANK.questions.map((q,i)=>[q.id,i])); /* 保持隨機 */ }
+    startSession(qs.map(q=>q.id),'exam','模擬考','exam');
+  }},'開始考試'));
+  const past=store.exams||[];
+  if(past.length){ app.appendChild(el('h2',null,'過去模擬考'));
+    const t=el('table',null,el('tr',null,el('th',null,'時間'),el('th',null,'題數'),el('th',null,'選擇題得分'),el('th',null,'非選自評')));
+    past.slice().reverse().slice(0,20).forEach(e=>t.appendChild(el('tr',null,el('td',null,fmtTime(e.at)),el('td',null,e.n),el('td',null,`${e.correct}/${e.scored}（${pct(e.correct,e.scored)}）`),el('td',null,`${e.constructed} 題`))));
+    app.appendChild(t); }
+};
+
+/* ---------- 學習歷程 ---------- */
+function choiceStats(filterFn){
+  const qs=new Map(BANK.questions.filter(isChoice).map(q=>[q.id,q]));
+  const atts=store.attempts.filter(a=>qs.has(a.questionId) && (a.result==='correct'||a.result==='wrong') && (!filterFn||filterFn(a)));
+  const valid=atts.length, correct=atts.filter(a=>a.result==='correct').length;
+  const first=new Map(); atts.slice().sort((a,b)=>a.timestamp.localeCompare(b.timestamp)).forEach(a=>{ if(!first.has(a.questionId)) first.set(a.questionId,a.result); });
+  const firstCorrect=[...first.values()].filter(r=>r==='correct').length;
+  const recent=atts.slice().sort((a,b)=>b.timestamp.localeCompare(a.timestamp)).slice(0,20);
+  return {valid,correct,firstN:first.size,firstCorrect,recentN:recent.length,recentCorrect:recent.filter(a=>a.result==='correct').length};
+}
+RENDER.history=function(app){
+  app.appendChild(el('h1',null,'學習歷程'));
+  const cs=choiceStats();
+  const crQ=BANK.questions.filter(q=>!isChoice(q)); const crS=crQ.map(q=>qState(q.id));
+  const g=el('div',{class:'grid'});
+  g.appendChild(el('div',{class:'card'},el('div',{class:'muted small'},'選擇題正確率（正確提交 / 有效提交）'),el('div',{class:'stat'},pct(cs.correct,cs.valid)),el('div',{class:'small muted'},`${cs.correct} / ${cs.valid} 次；待確認題與僅看解答不計`)));
+  g.appendChild(el('div',{class:'card'},el('div',{class:'muted small'},'首次作答正確率'),el('div',{class:'stat'},pct(cs.firstCorrect,cs.firstN)),el('div',{class:'small muted'},`${cs.firstCorrect} / ${cs.firstN} 題`)));
+  g.appendChild(el('div',{class:'card'},el('div',{class:'muted small'},'最近 20 次正確率'),el('div',{class:'stat'},pct(cs.recentCorrect,cs.recentN)),el('div',{class:'small muted'},`${cs.recentCorrect} / ${cs.recentN} 次`)));
+  g.appendChild(el('div',{class:'card'},el('div',{class:'muted small'},'非選題自評（最近一次）'),
+    el('div',null,`完全掌握 ${crS.filter(s=>s.lastRating==='full'&&!s.pending).length}・部分 ${crS.filter(s=>s.lastRating==='partial'&&!s.pending).length}・尚未 ${crS.filter(s=>s.lastRating==='none'&&!s.pending).length}`),
+    el('div',{class:'small muted'},`待評 ${crS.filter(s=>s.pending).length}・未作答 ${crS.filter(s=>s.status==='new').length}；自評不等於客觀正確率`)));
+  app.appendChild(g);
+  app.appendChild(el('h2',null,'各章進度'));
+  const t=el('table',null,el('tr',null,el('th',null,'章節'),el('th',null,'題數'),el('th',null,'已練習'),el('th',null,'選擇題正確率'),el('th',null,'待複習'),el('th',null,'已掌握')));
+  BANK.chapters.forEach(c=>{ const qs=BANK.questions.filter(q=>q.chapterId===c.id); const st=qs.map(q=>qState(q.id)); const ids=new Set(qs.map(q=>q.id)); const s=choiceStats(a=>ids.has(a.questionId));
+    t.appendChild(el('tr',null,el('td',null,chapterName(c)),el('td',null,qs.length||'尚無題庫'),el('td',null,`${st.filter(x=>x.status!=='new').length}/${qs.length}`),el('td',null,`${pct(s.correct,s.valid)}（${s.correct}/${s.valid}）`),el('td',null,st.filter(x=>x.inBook&&!x.mastered).length),el('td',null,st.filter(x=>x.mastered).length))); });
+  app.appendChild(t);
+  app.appendChild(el('h2',null,'最近作答紀錄'));
+  const recent=store.attempts.slice().sort((a,b)=>b.timestamp.localeCompare(a.timestamp)).slice(0,60);
+  if(!recent.length) app.appendChild(el('p',{class:'muted'},'尚無作答紀錄。'));
+  else { const t2=el('table',null,el('tr',null,el('th',null,'時間'),el('th',null,'模式'),el('th',null,'題目'),el('th',null,'結果')));
+    const modeL={practice:'練習',mistake:'錯題重練',exam:'模擬考',review:'複習'};
+    recent.forEach(a=>{ const q=BANK.byId.get(a.questionId);
+      t2.appendChild(el('tr',null,el('td',null,fmtTime(a.timestamp)),el('td',null,modeL[a.mode]||a.mode),el('td',null,q?q.stem.slice(0,36)+'…':`（題目 ${a.questionId} 不在目前題庫）`),
+        el('td',null,(RESULT_LABEL[a.result]||a.result)+(a.selfRating?`：${RATING_LABEL[a.selfRating]}`:'')+(a.unsure?'（答對但不熟）':'')+(q&&a.revision!==(q.revision||1)?`［版本 ${a.revision}］`:'')))); });
+    app.appendChild(t2); }
+};
+
+/* ---------- 題庫清冊 ---------- */
+RENDER.sources=function(app){
+  app.appendChild(el('h1',null,'題庫清冊'));
+  app.appendChild(el('p',{class:'small muted'},`${EMBEDDED.textbook?('教材：'+EMBEDDED.textbook+'。'):''}題庫版本：${EMBEDDED.bankVersion||'—'}・內嵌 ${(EMBEDDED.questions||[]).length} 題・使用者匯入 ${(store.importedBank.questions||[]).length} 題。以下數字皆由題庫資料即時計算。`));
+  const t=el('table',null,el('tr',null,el('th',null,'章節'),el('th',null,'選擇題'),el('th',null,'非選擇題'),el('th',null,'待確認'),el('th',null,'來源檔案')));
+  BANK.chapters.forEach(c=>{ const qs=BANK.questions.filter(q=>q.chapterId===c.id); const files=[...new Set(qs.map(q=>q.source&&q.source.document).filter(Boolean))];
+    t.appendChild(el('tr',null,el('td',null,chapterName(c),c.note?el('div',{class:'small muted'},c.note):null),el('td',null,qs.filter(isChoice).length),el('td',null,qs.filter(q=>!isChoice(q)).length),el('td',null,qs.filter(q=>q.reviewStatus==='needs-review').length),el('td',null,files.join('、')||'尚無題庫／章次待核對'))); });
+  app.appendChild(t);
+  const inventory=store.importedBank.sourceInventory||EMBEDDED.sourceInventory||[];
+  if(inventory.length){
+    app.appendChild(el('h2',null,'來源檔案清冊'));
+    const t2=el('table',null,el('tr',null,el('th',null,'檔名'),el('th',null,'頁數'),el('th',null,'章次'),el('th',null,'選擇'),el('th',null,'非選'),el('th',null,'未能判讀／待確認')));
+    inventory.forEach(s=>t2.appendChild(el('tr',null,el('td',null,s.document),el('td',null,s.pages??'—'),el('td',null,s.chapter||'—'),el('td',null,s.choiceCount??'—'),el('td',null,s.constructedCount??'—'),el('td',null,arr(s.issues).join('；')||'無'))));
+    app.appendChild(t2);
+  }
+  const audit=store.importedBank.pageAudit||EMBEDDED.pageAudit||[];const pending=store.importedBank.pendingItems||EMBEDDED.pendingItems||[];
+  if(pending.length){app.appendChild(el('h2',null,`待核對／補件清單（${pending.length} 筆，非題數）`));pending.forEach(p=>app.appendChild(el('div',{class:'list-item small'},`第${p.chapterNumber}章｜PDF第${p.pdfPages.join('、')}頁：${p.note}`)));}
+  if(audit.length){const d=el('details',{class:'overview'},el('summary',null,'51頁逐頁檢查紀錄'));audit.forEach(p=>d.appendChild(el('p',{class:'small'},`PDF ${p.pdfPage}｜${p.note}｜本頁連結題目 ${p.newQuestionIds.length}`)));app.appendChild(d);}
+  const nr=BANK.questions.filter(q=>q.reviewStatus==='needs-review');
+  app.appendChild(el('h2',null,`待確認題目（${nr.length}）`));
+  if(!nr.length) app.appendChild(el('p',{class:'muted'},'目前沒有待確認題目。'));
+  nr.forEach(q=>app.appendChild(el('div',{class:'list-item'},el('div',{class:'tags'},el('span',{class:'tag'},chapterName(chapterOf(q))),el('span',{class:'tag'},q.id)),el('div',{class:'stem-preview'},q.stem),el('div',{class:'small warn'},'原因：'+(arr(q.reviewNotes).join('；')||'未註明')))));
+};
+
+/* ---------- 備份與設定 ---------- */
+RENDER.settings=function(app){
+  app.appendChild(el('h1',null,'備份與設定'));
+  app.appendChild(el('h2',null,'朗讀設定'));
+  if(!Speech.ok) app.appendChild(el('div',{class:'notice'},'此瀏覽器不支援語音朗讀（speechSynthesis）。'));
+  const rate=el('select',{onchange:e=>{store.prefs.rate=Number(e.target.value); save();}},[0.75,0.8,0.9,1,1.1,1.25].map(r=>el('option',{value:r,selected:Number(store.prefs.rate)===r},r+' 倍')));
+  const vs=el('select',{id:'voiceSel',onchange:e=>{store.prefs.voiceURI=e.target.value; save();}});
+  const evs=el('select',{id:'enVoiceSel',onchange:e=>{store.prefs.enVoiceURI=e.target.value; save();}});
+  const useEn=el('input',{type:'checkbox',checked:store.prefs.useEnVoice,onchange:e=>{store.prefs.useEnVoice=e.target.checked; save();}});
+  app.appendChild(el('div',{class:'filters'},el('label',null,'中文語音',vs),el('label',null,'速度',rate),el('label',null,'英文語音',evs),el('label',{style:'flex-direction:row;align-items:center;gap:.3rem'},useEn,'英文名詞改用英文語音')));
+  app.appendChild(el('button',{class:'btn',type:'button',onclick:()=>Speech.speak('這是語音測試。Piaget 的認知發展理論。')},'🔊 試聽'));
+  app.appendChild(el('p',{class:'small muted'},'可用的語音依作業系統與瀏覽器而不同，各裝置音質並不一致。'));
+  fillVoiceSelect();
+  app.appendChild(el('h2',null,'顯示設定'));
+  const hide=el('input',{type:'checkbox',checked:store.prefs.hideTags,onchange:e=>{store.prefs.hideTags=e.target.checked; save();}});
+  const shuf=el('input',{type:'checkbox',checked:store.prefs.shuffleOptions,onchange:e=>{store.prefs.shuffleOptions=e.target.checked; save();}});
+  app.appendChild(el('label',{class:'row'},hide,'作答前隱藏理論、學者與核心概念標籤（避免提示答案）'));
+  app.appendChild(el('label',{class:'row'},shuf,'選擇題選項隨機排列（含「以上皆是」、組合選項的題目不會打亂）'));
+
+  app.appendChild(el('h2',null,'匯出'));
+  app.appendChild(el('div',{class:'row'},
+    el('button',{class:'btn primary',type:'button',onclick:exportBackup},'匯出學習備份（含紀錄、錯題、收藏、筆記、草稿）'),
+    el('button',{class:'btn',type:'button',onclick:exportBank},'匯出目前完整題庫 questions.json')));
+  app.appendChild(el('p',{class:'small muted'},store.lastBackupAt?`上次匯出備份：${fmtTime(store.lastBackupAt)}`:'尚未匯出過備份。'));
+
+  app.appendChild(el('h2',null,'匯入題庫或備份'));
+  app.appendChild(el('p',{class:'small'},'可匯入 questions.json（新增章節題庫）或學習備份檔。匯入一律以「合併」方式進行：題目以穩定 ID 合併、作答紀錄以 attemptId 去重，不會清除既有紀錄、收藏、筆記與草稿。'));
+  const file=el('input',{type:'file',accept:'.json,application/json','aria-label':'選擇 JSON 檔'});
+  const out=el('div',{role:'status'});
+  app.appendChild(el('div',{class:'row'},file,el('button',{class:'btn',type:'button',onclick:()=>{ const f=file.files[0]; if(!f) return toast('請先選擇檔案');
+    const r=new FileReader(); r.onload=()=>{ out.textContent=''; const res=importJSON(String(r.result)); out.appendChild(el('div',{class:'notice '+(res.ok?'info':'bad')},res.msg)); }; r.onerror=()=>toast('讀取檔案失敗'); r.readAsText(f,'utf-8'); }},'匯入')));
+  app.appendChild(out);
+
+  app.appendChild(el('h2',null,'儲存狀態與限制'));
+  app.appendChild(el('ul',{class:'small'},
+    el('li',null,storageOK?'本機儲存可用。':'本機儲存不可用，紀錄不會保留。'),
+    el('li',null,`作答紀錄 ${store.attempts.length} 筆；儲存位置：此瀏覽器的 localStorage（鍵名 ${STORE_KEY}）。`),
+    el('li',null,'以 file:// 直接開啟 HTML 時，紀錄綁定此瀏覽器與檔案位置；移動檔案或換瀏覽器可能讀不到舊紀錄，請用匯出／匯入搬移。'),
+    el('li',null,'私密瀏覽、Artifact 預覽沙箱或清除瀏覽資料時，紀錄可能無法保存或被清除。'),
+    el('li',null,'本系統沒有後端，不會跨裝置同步。')));
+  app.appendChild(el('h2',null,'重設'));
+  app.appendChild(el('button',{class:'btn danger',type:'button',onclick:()=>{
+    if(!confirm('確定清除所有作答紀錄、錯題、收藏、筆記與草稿？此動作無法復原。建議先匯出備份。')) return;
+    if(prompt('請輸入「確定清除」以繼續')!=='確定清除') return toast('已取消');
+    const prefs=store.prefs, ib=store.importedBank; store=freshStore(); store.prefs=prefs; store.importedBank=ib; save(); buildBank(); toast('已清除學習紀錄（匯入的題庫保留）'); go('settings'); }},'清除所有學習紀錄'));
+};
+function download(name, obj){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  const a=el('a',{href:URL.createObjectURL(blob),download:name}); document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1000);
+}
+function stamp(){ const d=new Date(),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; }
+function exportBackup(){
+  store.lastBackupAt=nowISO(); save();
+  download(`edpsy-backup-${stamp()}.json`,{format:'edpsy-quiz-backup',storeVersion:STORE_VERSION,appVersion:APP_VERSION,exportedAt:nowISO(),userData:{attempts:store.attempts,meta:store.meta,prefs:store.prefs,exams:store.exams||[],resumeSession:store.resumeSession||null},importedBank:store.importedBank});
+  toast('已匯出學習備份');
+}
+function exportBank(){
+  const qs=BANK.questions.map(q=>{ const c=Object.assign({},q); delete c._from; return c; });
+  download('questions.json',{schemaVersion:EMBEDDED.schemaVersion||1,bankVersion:EMBEDDED.bankVersion||'0',exportedAt:nowISO(),chapters:BANK.chapters,sourceInventory:store.importedBank.sourceInventory||EMBEDDED.sourceInventory||[],pendingItems:store.importedBank.pendingItems||EMBEDDED.pendingItems||[],pageAudit:store.importedBank.pageAudit||EMBEDDED.pageAudit||[],questions:qs});
+}
+function mergeBank(b){
+  const errs=validateBank(b); if(errs.length) return {ok:false,msg:'題庫格式有誤，未匯入：'+errs.slice(0,8).join('；')};
+  const ib=store.importedBank; let added=0, updated=0, same=0;
+  const qmap=new Map(ib.questions.map(q=>[q.id,q]));
+  b.questions.forEach(q=>{ const cur=BANK.byId.get(q.id);
+    if(!cur){ qmap.set(q.id,q); added++; }
+    else if((q.revision||1)>(cur.revision||1)){ store.bankHistory.push({questionId:q.id, oldRevision:cur.revision||1, newRevision:q.revision, at:nowISO(), old:cur}); qmap.set(q.id,q); updated++; }
+    else same++; });
+  ib.questions=[...qmap.values()];
+  if(Array.isArray(b.pendingItems))ib.pendingItems=b.pendingItems;
+  if(Array.isArray(b.pageAudit))ib.pageAudit=b.pageAudit;
+  if(Array.isArray(b.sourceInventory))ib.sourceInventory=b.sourceInventory;
+  const cmap=new Map(ib.chapters.map(c=>[c.id,c])); (b.chapters||[]).forEach(c=>{ if(c&&c.id) cmap.set(c.id,Object.assign({},cmap.get(c.id)||{},c)); }); ib.chapters=[...cmap.values()];
+  if(!save() && storageOK) return {ok:false,msg:'匯入後儲存失敗'};
+  buildBank();
+  return {ok:true,msg:`題庫匯入完成：新增 ${added} 題、更新版本 ${updated} 題、已存在略過 ${same} 題。原有學習紀錄全部保留。`};
+}
+function mergeBackup(b){
+  const u=b.userData; if(!u||!Array.isArray(u.attempts)) return {ok:false,msg:'備份格式有誤：缺少 userData.attempts'};
+  const have=new Set(store.attempts.map(a=>a.attemptId)); let add=0;
+  u.attempts.forEach(a=>{ if(a&&a.attemptId&&a.questionId&&a.timestamp&&!have.has(a.attemptId)){ store.attempts.push(a); have.add(a.attemptId); add++; } });
+  let metaN=0; Object.entries(u.meta||{}).forEach(([qid,m])=>{ const cur=meta(qid);
+    if(m.favorite && !cur.favorite){ cur.favorite=true; metaN++; }
+    if(m.note && m.note!==cur.note){ cur.note = cur.note ? cur.note+'\n——（匯入）——\n'+m.note : m.note; metaN++; }
+    if(m.draft && !cur.draft){ cur.draft=m.draft; metaN++; }
+    if(m.manualAdd && !cur.manualAdd){ cur.manualAdd=m.manualAdd; metaN++; }
+    if(m.checkedPoints && !cur.checkedPoints) cur.checkedPoints=m.checkedPoints; });
+  const ex=store.exams||(store.exams=[]); const exIds=new Set(ex.map(e=>e.id)); (u.exams||[]).forEach(e=>{ if(e&&e.id&&!exIds.has(e.id)) ex.push(e); });
+  if(!store.resumeSession&&u.resumeSession)store.resumeSession=u.resumeSession;
+  let bankMsg=''; if(b.importedBank && Array.isArray(b.importedBank.questions) && b.importedBank.questions.length){ const r=mergeBank({chapters:b.importedBank.chapters||[],questions:b.importedBank.questions}); bankMsg=' '+r.msg; }
+  save(); buildBank();
+  return {ok:true,msg:`備份合併完成：新增作答紀錄 ${add} 筆、合併收藏／筆記／草稿 ${metaN} 項。既有紀錄未被覆寫。`+bankMsg};
+}
+function importJSON(text){
+  let b; try{ b=JSON.parse(text); }catch(e){ return {ok:false,msg:'不是有效的 JSON 檔：'+e.message}; }
+  if(b && b.format==='edpsy-quiz-backup') return mergeBackup(b);
+  if(b && Array.isArray(b.questions)) return mergeBank(b);
+  return {ok:false,msg:'無法辨識的檔案：需為 questions.json 題庫或本系統匯出的學習備份。'};
+}
+
+/* ================= 作答畫面 ================= */
+function startSession(qids, mode, title, back, idx){
+  persistSession();
+  qids=[...new Set(qids)].filter(id=>BANK.byId.has(id)&&ready(BANK.byId.get(id))); if(!qids.length) return toast('沒有題目');
+  SESSION={id:uid('ses'), mode, qids, idx:idx||0, title, back:back||'home', exam:{answers:{},submitted:false}, view:{}};
+  CURRENT='session'; go('session');
+}
+RENDER.session=function(app){
+ if(!SESSION) return RENDER.home(app);
+ if(SESSION.mode==='exam'&&SESSION.exam.submitted)return renderExamResult(app);
+ const q=BANK.byId.get(SESSION.qids[SESSION.idx]), n=SESSION.qids.length, exam=SESSION.mode==='exam';
+ app.appendChild(el('div',{class:'session-head'},el('span',{class:'muted'},SESSION.title),el('strong',null,`第 ${SESSION.idx+1} / ${n} 題`)));
+ app.appendChild(el('div',{class:'progress'},el('span',{style:`width:${(SESSION.idx+1)/n*100}%`})));
+ app.appendChild(renderQuestion(q));
+ const goNext=()=>{if(SESSION.idx<n-1){SESSION.idx++;rerenderSession();}else finishPractice(app);};
+ const nav=el('div',{class:'navbar'},el('button',{class:'btn',disabled:SESSION.idx===0,onclick:()=>{SESSION.idx--;rerenderSession();}},'← 上一題'),exam?el('button',{class:'btn primary',onclick:submitExam},'交卷'):null,el('button',{class:'btn primary',disabled:exam&&SESSION.idx===n-1,onclick:goNext},SESSION.idx===n-1&&!exam?'完成練習':'下一題 →'));
+ // Place navigation before auxiliary metadata, while keeping explanations in reading order.
+ const article=$('.qbox',app);const extra=$('.qmeta',article);article.insertBefore(nav,extra||null);
+ const jump=el('select',{'aria-label':'跳題',onchange:e=>{SESSION.idx=Number(e.target.value);rerenderSession();}},SESSION.qids.map((id,i)=>{const qq=BANK.byId.get(id);const v=SESSION.view[id];return el('option',{value:i,selected:i===SESSION.idx},`第 ${i+1} 題｜${TYPE_LABEL[qq.type]}${v&&v.submitted?'（已答）':''}`);}));
+ app.appendChild(el('details',{class:'nav-secondary'},el('summary',null,'更多練習操作'),el('div',{class:'row'},el('label',null,'跳至 ',jump),el('button',{class:'btn small',onclick:()=>go(SESSION.back)},'離開練習'),!exam?el('button',{class:'btn small',onclick:()=>{startSession(SESSION.qids,SESSION.mode,SESSION.title,SESSION.back);}},'整組重練'):null)));
+};
+function finishPractice(app){
+ const ses=SESSION;const latest=new Map();store.attempts.filter(a=>a.sessionId===ses.id).forEach(a=>latest.set(a.questionId,a));const atts=[...latest.values()];const completed=atts.filter(a=>['correct','wrong','rated','pending','unscored'].includes(a.result)).length;ses.finished=true;delete store.resumeSession;save();
+ const wrong=ses.qids.filter(id=>{const st=qState(id);return st.inBook&&!st.mastered;});
+ app.textContent='';app.appendChild(el('h1',null,'本輪練習結束'));
+ app.appendChild(el('div',{class:'card'},el('p',null,`已提交 ${completed} / ${ses.qids.length} 題`),el('p',null,`本輪選擇題答對 ${atts.filter(a=>a.result==='correct').length} 題、答錯 ${atts.filter(a=>a.result==='wrong').length} 題；正確率 ${pct(atts.filter(a=>a.result==='correct').length,atts.filter(a=>['correct','wrong'].includes(a.result)).length)}`),el('p',null,`本組待複習錯題 ${wrong.length} 題`),el('p',null,`非選題：完全掌握 ${atts.filter(a=>a.selfRating==='full').length}、部分掌握 ${atts.filter(a=>a.selfRating==='partial').length}、尚未掌握 ${atts.filter(a=>a.selfRating==='none').length}、待評 ${atts.filter(a=>a.result==='pending').length}；未提交 ${ses.qids.length-completed} 題`),el('div',{class:'row'},el('button',{class:'btn primary',disabled:!wrong.length,onclick:()=>startSession(wrong,'mistake','本組錯題重練','mistakes')},'練習錯題'),el('button',{class:'btn',onclick:()=>{startSession(ses.qids,'practice',ses.title,ses.back);}},'整組重練'),el('button',{class:'btn',onclick:()=>startSession(shuffle(ses.qids),'practice',ses.title+'・隨機',ses.back)},'隨機重練'),el('button',{class:'btn',onclick:()=>go('mistakes')},'全部歷史錯題'),el('button',{class:'btn',onclick:()=>go('home')},'返回首頁'))));
+ const table=el('table',null,el('tr',null,el('th',null,'章節／來源'),el('th',null,'選擇題答對／已評'),el('th',null,'非選題完全掌握／已自評')));const groups=[...BANK.chapters.map(c=>[chapterName(c),q=>q.chapterId===c.id]),['課本',q=>q.origin==='textbook'],['同學',q=>q.origin!=='textbook']];groups.forEach(([name,f])=>{const a=atts.filter(a=>BANK.byId.has(a.questionId)&&f(BANK.byId.get(a.questionId)));table.appendChild(el('tr',null,el('td',null,name),el('td',null,`${a.filter(x=>x.result==='correct').length}/${a.filter(x=>['correct','wrong'].includes(x.result)).length}`),el('td',null,`${a.filter(x=>x.selfRating==='full').length}/${a.filter(x=>x.result==='rated').length}`)));});app.appendChild(el('details',{class:'overview'},el('summary',null,'各章節與來源表現'),table));window.scrollTo(0,0);
+}
+function rerenderSession(){ Speech.stop(); go('session'); }
+
+function renderQuestion(q){
+  const exam = SESSION && SESSION.mode==='exam';
+  const v = exam ? {} : (SESSION.view[q.id] || (SESSION.view[q.id]={selected:[],submitted:false,attemptId:null,showExpl:false,reviewOnly:false}));
+  const m = meta(q.id);
+  const box=el('article',{class:'qbox','aria-label':'題目'});
+  const c=chapterOf(q);
+  const answered = !exam && (v.submitted||v.reviewOnly);
+  // 標籤
+  const tags=el('div',{class:'tags'},
+    el('span',{class:'tag'},chapterName(c)), el('span',{class:'tag'},TYPE_LABEL[q.type]+(q.subtype?`・${q.subtype}`:'')),
+    q.originalOrder!=null?el('span',{class:'tag'},'原題序 '+q.originalOrder):null,
+    q.reviewStatus==='needs-review'?el('span',{class:'tag warn'},'待確認・不計分'):null,
+    q.origin==='ai-extension'?el('span',{class:'tag warn'},'AI 延伸題'):null);
+  const info=el('div',null,tags,el('div',{class:'small muted'},'來源分類：'+(q.origin==='textbook'?(q.sourceCategory||'課本'):'同學課堂討論')));
+  const detail=el('div',{class:'tags'},
+    q.theoryCategory?el('span',{class:'tag'},'理論取向：'+q.theoryCategory):null,
+    q.theoryName?el('span',{class:'tag'},'理論：'+q.theoryName):null,
+    arr(q.theorists).length?el('span',{class:'tag'},'學者：'+arr(q.theorists).join('、')):null,
+    arr(q.keyConcepts).length?el('span',{class:'tag'},'核心概念：'+arr(q.keyConcepts).join('、')):null);
+  if(!detail.childNodes.length) detail.appendChild(el('span',{class:'tag'},'理論／學者：來源未提供'));
+  info.appendChild(detail);
+  info.appendChild(el('div',{class:'small muted'},'出處：'+sourceLine(q,true)));
+  if(q.reviewStatus==='needs-review')info.appendChild(el('div',{class:'notice small'},'此題標記為待確認：'+(arr(q.reviewNotes).join('；')||'原答案有疑義')+'。作答不計入自動評分。'));
+  // 題幹
+  box.appendChild(el('div',{class:'stem',id:'stem'},q.stem));
+  arr(q.subquestions).forEach(s=>box.appendChild(el('div',{class:'subq'},typeof s==='string'?s:`${s.label?s.label+' ':''}${s.text||''}${s.points!=null?`（${s.points} 分）`:''}`)));
+  // 選項順序
+  let opts=q.options||[];
+  if(isChoice(q)){
+    const noShuf = q.allowShuffle===false || opts.some(o=>/以上|皆|甲|乙|丙|丁|全部/.test(o.text));
+    if(store.prefs.shuffleOptions && !noShuf){ if(!v.order && !exam) v.order=shuffle(opts.map(o=>o.id)); if(exam){ SESSION.exam.order=SESSION.exam.order||{}; SESSION.exam.order[q.id]=SESSION.exam.order[q.id]||shuffle(opts.map(o=>o.id)); }
+      const ord = exam?SESSION.exam.order[q.id]:v.order; opts=ord.map(id=>q.options.find(o=>o.id===id)); }
+  }
+  // 朗讀列
+  const sb=el('div',{class:'speechbar',role:'group','aria-label':'語音朗讀'},
+    el('button',{class:'btn small',type:'button',onclick:()=>Speech.speak(speakTextStem(q)+(isChoice(q)?'。'+speakTextOptions(q,opts):''))},isChoice(q)?'🔊 朗讀題目與選項':'🔊 朗讀題目'),
+    el('button',{class:'btn small',type:'button',onclick:Speech.stop},'停止'),
+    answered?el('button',{class:'btn small',type:'button',onclick:()=>Speech.speak(speakTextExplanation(q))},'朗讀解析'):null,
+    el('details',null,el('summary',null,'朗讀設定'),el('div',{class:'row'},el('button',{class:'btn small',onclick:()=>Speech.speak(speakTextStem(q))},'只讀題目'),isChoice(q)?el('button',{class:'btn small',onclick:()=>Speech.speak(speakTextOptions(q,opts))},'只讀選項'):null,el('button',{class:'btn small',onclick:Speech.pause},'暫停'),el('button',{class:'btn small',onclick:Speech.resume},'繼續'),el('label',null,'速度 ',el('select',{'aria-label':'朗讀速度',onchange:e=>{store.prefs.rate=Number(e.target.value);save();}},[0.75,0.8,0.9,1,1.1,1.25].map(r=>el('option',{value:r,selected:Number(store.prefs.rate)===r},r+'×')))))));
+  if(!Speech.ok)sb.appendChild(el('span',{class:'small muted'},'（此瀏覽器不支援朗讀）'));
+  box.appendChild(sb);
+  if(isChoice(q))renderChoiceBody(box,q,v,opts,exam);else renderConstructedBody(box,q,v,exam);
+  box.appendChild(el('details',{class:'qmeta'},el('summary',null,'章節、理論與資料出處'),answered?info:el('div',{class:'small muted'},chapterName(c)+'｜'+(q.origin==='textbook'?'課本':'同學課堂討論')+'；理論、學者及關鍵字於作答後顯示。')));
+  // 收藏與筆記
+  if(!exam){
+    const favBtn=el('button',{class:'btn small',type:'button','aria-pressed':m.favorite?'true':'false',onclick:()=>{ m.favorite=!m.favorite; save(); favBtn.setAttribute('aria-pressed',m.favorite?'true':'false'); favBtn.textContent=m.favorite?'★ 已收藏':'☆ 收藏'; }},m.favorite?'★ 已收藏':'☆ 收藏');
+    const inBook=qState(q.id).inBook;
+    const addBtn=el('button',{class:'btn small',type:'button',disabled:inBook,onclick:()=>{ m.manualAdd=nowISO(); save(); addBtn.disabled=true; addBtn.textContent='已在錯題本'; toast('已加入錯題本'); }},inBook?'已在錯題本':'加入錯題本');
+    const note=el('textarea',{style:'min-height:4rem','aria-label':'個人筆記',placeholder:'個人筆記（自動儲存）'}); note.value=m.note||'';
+    let nt; note.addEventListener('input',()=>{ clearTimeout(nt); nt=setTimeout(()=>{ m.note=note.value; save(); },400); });
+    note.addEventListener('blur',()=>{ m.note=note.value; save(); });
+    const tools=el('details',{class:'qtools'},el('summary',null,'收藏、筆記與作答紀錄'),el('div',{class:'row',style:'margin:.5rem 0'},favBtn,addBtn),note);
+    const st=qState(q.id);
+    if(st.total)tools.appendChild(el('div',{class:'small muted'},`此題紀錄：作答 ${st.total} 次・答錯／未掌握 ${st.wrongCount} 次・連續正確／掌握 ${st.streak} 次・最近 ${fmtTime(st.lastAt)}`));
+    box.appendChild(tools);
+  }
+  return box;
+}
+function sourceLine(q,full){
+  const s=q.source||{}; const parts=[];
+  parts.push(s.document||'來源未提供');
+  if(arr(s.questionPages).length) parts.push('題目頁 '+arr(s.questionPages).join('、'));
+  if(arr(s.answerPages).length) parts.push('解答頁 '+arr(s.answerPages).join('、'));
+  if(s.originalExamCitation) parts.push('原考題：'+s.originalExamCitation);
+  if(full && s.textbookPages) parts.push('課本頁碼：'+s.textbookPages);
+  return parts.join('｜');
+}
+
+function renderChoiceBody(box,q,v,opts,exam){
+  const multi=q.type==='multi-choice';
+  const correct=arr(q.correctOptionIds);
+  const sel = exam ? (SESSION.exam.answers[q.id]||[]) : v.selected;
+  const locked = !exam && (v.submitted||v.reviewOnly);
+  const list=el('div',{class:'opts',role:multi?'group':'radiogroup','aria-label':'選項'});
+  const resultBox=el('div',{'aria-live':'polite'});
+  const confirmBtn = el('button',{class:'btn primary',type:'button',disabled:!sel.length||locked,onclick:()=>submitChoice()},'確認答案');
+  opts.forEach((o,i)=>{
+    const chosen=sel.includes(o.id);
+    let cls='opt', mark='';
+    if(locked){ if(correct.includes(o.id)){cls+=' correct'; mark='✓ 正解';} if(chosen && !correct.includes(o.id)){cls+=' wrong'; mark='✗ 你的選擇';} else if(chosen) mark='✓ 正解（你的選擇）'; }
+    const b=el('button',{class:cls,type:'button',role:multi?'checkbox':'radio','aria-checked':chosen?'true':'false',disabled:locked,'data-idx':i,
+      onclick:()=>{ let s=exam?(SESSION.exam.answers[q.id]||[]):v.selected;
+        if(multi) s=s.includes(o.id)?s.filter(x=>x!==o.id):[...s,o.id]; else s=[o.id];
+        if(exam) SESSION.exam.answers[q.id]=s; else {v.selected=s;persistSession();}
+        list.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked', s.includes(opts[Number(x.dataset.idx)].id)?'true':'false'));
+        confirmBtn.disabled=!s.length; }},
+      el('span',{class:'lab'},o.label?`(${o.label})`:`${i+1}.`), el('span',{class:'txt'},o.text), mark?el('span',{class:'mark'},mark):null);
+    list.appendChild(b);
+  });
+  box.appendChild(list);
+  if(exam){ box.appendChild(el('p',{class:'small muted'},'模擬考：選好即自動保存，交卷後統一評分。')); return; }
+  function submitChoice(){
+    if(v.submitted) return; if(!v.selected.length){ toast('請先選擇答案'); return; }
+    v.submitted=true;
+    const scorable=isScorable(q) && correct.length>0;
+    const res = !scorable ? 'unscored' : (sameSet(v.selected,correct)?'correct':'wrong');
+    const a=recordAttempt(q,{attemptId:v.attemptId||(v.attemptId=uid('att')),answer:v.selected.slice(),result:res,selfRating:null});
+    v.result=res; rerenderSession();
+  }
+  if(!locked){
+    box.appendChild(el('div',{class:'row'},confirmBtn,
+      el('button',{class:'btn',type:'button',onclick:()=>{ if(!confirm('不作答直接查看解答？本題會記為「未作答・看解答」，不算答對。')) return; v.reviewOnly=true; v.showExpl=true; recordAttempt(q,{answer:null,result:'viewed',selfRating:null,mode:'review'}); rerenderSession(); }},'不作答，直接看解答')));
+    return;
+  }
+  if(v.submitted){
+    const r=v.result; const txt= r==='correct'?'✓ 答對了！':r==='wrong'?'✗ 答錯了。正確答案：'+opts.filter(o=>correct.includes(o.id)).map(o=>o.label).join('、'):'此題為待確認題，不計分。原答案：'+(q.originalAnswer||correct.map(id=>(q.options.find(o=>o.id===id)||{}).label).join('、')||'來源未提供');
+    resultBox.appendChild(el('div',{class:'result '+(r==='correct'?'ok':r==='wrong'?'bad':'neutral')},txt));
+    if(r==='correct'){
+      const a=store.attempts.find(x=>x.attemptId===v.attemptId);
+      const un=el('input',{type:'checkbox',checked:a&&a.unsure,onchange:e=>{ if(a){ a.unsure=e.target.checked; save(); toast(e.target.checked?'已標記「答對但不熟」，加入錯題本':'已取消標記'); } }});
+      resultBox.appendChild(el('label',{class:'row small'},un,'答對但不熟（加入錯題本）'));
+    }
+  } else resultBox.appendChild(el('div',{class:'result neutral'},'複習模式：未作答，僅查看解答（不計為答對）'));
+  box.appendChild(resultBox);
+  const ex=explanationPanel(q);
+  ex.hidden=!v.showExpl;
+  const tbtn=el('button',{class:'btn',type:'button','aria-expanded':v.showExpl?'true':'false',onclick:()=>{ v.showExpl=!v.showExpl; ex.hidden=!v.showExpl; tbtn.setAttribute('aria-expanded',v.showExpl?'true':'false'); tbtn.textContent=v.showExpl?'收合解答與解析':'查看解答與解析'; }},v.showExpl?'收合解答與解析':'查看解答與解析');
+  box.appendChild(el('div',{class:'row'},tbtn,el('button',{class:'btn',type:'button',onclick:()=>{ SESSION.view[q.id]={selected:[],submitted:false,attemptId:null,showExpl:false,reviewOnly:false}; rerenderSession(); }},'重新作答本題')));
+  box.appendChild(ex);
+}
+
+function explanationPanel(q){
+  const ex=el('div',{class:'expl'});
+  const sec=(title,label,...kids)=>el('section',null,el('h4',null,title,label?el('span',{class:'label-src '+(label==='ai'?'ai':'orig')},label==='ai'?'AI補充／非原書或簡報':'原始資料'):null),...kids);
+  if(isChoice(q)){
+    const correct=arr(q.correctOptionIds);
+    ex.appendChild(sec('正確答案','orig',el('div',{class:'pre'},(q.options||[]).filter(o=>correct.includes(o.id)).map(o=>`(${o.label}) ${o.text}`).join('\n')||'來源未提供'),
+      q.originalAnswer?el('div',{class:'small muted'},'原答案標示：'+q.originalAnswer):null));
+  } else {
+    ex.appendChild(sec('參考答案',q.referenceAnswerOrigin==='ai-extension'?'ai':'orig',el('div',{class:'pre'},q.referenceAnswer||q.originalAnswer||'來源未提供參考答案')));
+  }
+  if(isChoice(q)&&SESSION&&SESSION.view[q.id]?.submitted){const picked=SESSION.view[q.id].selected||[];ex.appendChild(sec('我的答案',null,el('div',{class:'pre'},q.options.filter(o=>picked.includes(o.id)).map(o=>`(${o.label}) ${o.text}`).join('\n'))));}
+  if(q.originalExplanation) ex.appendChild(sec('解析','orig',el('div',{class:'pre'},q.originalExplanation)));
+  if(isChoice(q)){
+    const oe=q.optionExplanations||{}; const has=(q.options||[]).some(o=>oe[o.id]);
+    if(has){ const ul=el('ul'); (q.options||[]).forEach(o=>ul.appendChild(el('li',null,el('strong',null,`(${o.label}) ${arr(q.correctOptionIds).includes(o.id)?'○ 正確':'✗ 錯誤'}：`),el('span',{class:'pre'},oe[o.id]||'來源未提供此選項說明'))));
+      ex.appendChild(sec('逐項說明',q.optionExplanationsOrigin==='ai-extension'?'ai':'orig',ul)); }
+  }
+  if(arr(q.answerPoints).length && isChoice(q)) ex.appendChild(sec('答題要點',q.answerPointsOrigin==='ai-extension'?'ai':null,el('ul',null,arr(q.answerPoints).map(p=>el('li',null,p)))));
+  const tinfo=[q.theoryCategory&&('理論取向：'+q.theoryCategory),q.theoryName&&('理論：'+q.theoryName),arr(q.theorists).length&&('學者：'+arr(q.theorists).join('、')),arr(q.keyConcepts).length&&('核心概念：'+arr(q.keyConcepts).join('、'))].filter(Boolean);
+  if(tinfo.length) ex.appendChild(sec('相關理論與概念',null,el('div',{class:'pre'},tinfo.join('\n'))));
+  if(q.rubric) ex.appendChild(sec('原始配分規準','orig',el('div',{class:'pre'},typeof q.rubric==='string'?q.rubric:JSON.stringify(q.rubric,null,2))));
+  if(q.supplementalExplanation) ex.appendChild(sec('補充解說（含易混淆概念、教學例子）','ai',el('div',{class:'pre'},q.supplementalExplanation)));
+  const s=q.source||{};
+  if(arr(q.reviewNotes).length)ex.appendChild(sec('核對備註',null,el('div',{class:'pre small'},arr(q.reviewNotes).join('；'))));
+  ex.appendChild(sec('出處',null,el('div',{class:'pre small'},[sourceLine(q,true), arr(s.verificationSources).length?'查證來源：'+arr(s.verificationSources).join('；'):null, `核對狀態：${q.reviewStatus==='needs-review'?'待確認':'已與附件核對（不等於官方答案已核驗）'}`, q.revision?`題目版本：${q.revision}`:null].filter(Boolean).join('\n'))));
+  return ex;
+}
+
+function renderConstructedBody(box,q,v,exam){
+  const m=meta(q.id);
+  const ta=el('textarea',{'aria-label':'作答區',placeholder:'請在此作答（自動儲存草稿）'});
+  if(exam){ ta.value=SESSION.exam.answers[q.id]||''; ta.addEventListener('input',()=>{ SESSION.exam.answers[q.id]=ta.value; }); box.appendChild(ta); box.appendChild(el('p',{class:'small muted'},'交卷後可查看參考答案並自評。')); return; }
+  const locked=v.submitted||v.reviewOnly;
+  ta.value = v.submitted ? (v.answer||'') : (m.draft||'');
+  ta.disabled = locked;
+  const saved=el('span',{class:'small muted','aria-live':'polite'});
+  let t; ta.addEventListener('input',()=>{m.draft=ta.value;m.draftAt=nowISO();save();saved.textContent='草稿已儲存 '+fmtTime(m.draftAt);});
+  if(m.draft && !locked) saved.textContent='已載入草稿（'+fmtTime(m.draftAt)+'）';
+  box.appendChild(ta); box.appendChild(saved);
+  if(!locked){
+    box.appendChild(el('div',{class:'row',style:'margin-top:.5rem'},
+      el('button',{class:'btn primary',type:'button',onclick:()=>{ if(!ta.value.trim()){ toast('請先輸入答案再提交；若只想看解答，請按「不作答，直接看解答」'); return; }
+        clearTimeout(t); v.submitted=true; v.answer=ta.value; v.showExpl=false; v.attemptId=uid('att');
+        recordAttempt(q,{attemptId:v.attemptId,answer:ta.value,result:'pending',selfRating:null});
+        m.draft=''; save(); rerenderSession(); }},'提交答案'),
+      el('button',{class:'btn',type:'button',onclick:()=>{ if(!confirm('不作答直接查看參考答案？本題會記為「未作答・看解答」。')) return; v.reviewOnly=true; v.showExpl=true; recordAttempt(q,{answer:null,result:'viewed',selfRating:null,mode:'review'}); rerenderSession(); }},'不作答，直接看解答')));
+    return;
+  }
+  // 已提交或複習
+  const ex=explanationPanel(q); ex.hidden=!v.showExpl;
+  const tbtn=el('button',{class:'btn',type:'button','aria-expanded':v.showExpl?'true':'false',onclick:()=>{ v.showExpl=!v.showExpl; ex.hidden=!v.showExpl; tbtn.textContent=v.showExpl?'收合參考答案與解析':'查看參考答案與解析'; }},v.showExpl?'收合參考答案與解析':'查看參考答案與解析');
+  box.appendChild(el('div',{class:'row',style:'margin-top:.5rem'},tbtn,el('button',{class:'btn',type:'button',onclick:()=>{ SESSION.view[q.id]={selected:[],submitted:false,attemptId:null,showExpl:false,reviewOnly:false}; rerenderSession(); }},'重新作答')));
+  box.appendChild(ex);
+  if(v.submitted) {const a=store.attempts.find(x=>x.attemptId===v.attemptId);box.appendChild(el('details',{class:'self-assess',open:!!v.showExpl},el('summary',null,a&&a.selfRating?'自我評量：'+RATING_LABEL[a.selfRating]:'自我評量（尚未評量）'),selfAssess(q,v.attemptId)));}
+  else box.appendChild(el('div',{class:'result neutral'},'複習模式：未作答，僅查看參考答案（記為未作答・看解答）'));
+}
+function selfAssess(q,attemptId){
+  const m=meta(q.id); const a=store.attempts.find(x=>x.attemptId===attemptId);
+  const wrap=el('div',{class:'card soft',style:'margin-top:.8rem'});
+  wrap.appendChild(el('h4',{style:'margin:.2rem 0'},'自我評量'));
+  const pts=arr(q.answerPoints);
+  if(pts.length){ const p=el('div',{class:'points'}); const cp=(a&&a.checkedPoints)||[];
+    pts.forEach((t,i)=>p.appendChild(el('label',null,el('input',{type:'checkbox',checked:cp.includes(i),onchange:e=>{ if(!a) return; a.checkedPoints=a.checkedPoints||[]; if(e.target.checked){ if(!a.checkedPoints.includes(i)) a.checkedPoints.push(i);} else a.checkedPoints=a.checkedPoints.filter(x=>x!==i); save(); }}),el('span',null,t))));
+    wrap.appendChild(el('div',{class:'small muted'},'勾選你的答案有涵蓋的答題要點'+(q.answerPointsOrigin==='ai-extension'?'（要點為補充整理，非原簡報）':q.answerPointsOrigin==='derived'?'（依原參考答案條列整理，非另行新增內容）':'')+'：')); wrap.appendChild(p); }
+  else wrap.appendChild(el('div',{class:'small muted'},'來源未提供條列答題要點，請對照參考答案自評。'));
+  wrap.appendChild(el('div',{class:'small muted'},'關鍵字僅供提示，系統不會自動評分申論；自評不等同教師評分。'));
+  const cur=a&&a.selfRating;
+  const row=el('div',{class:'row',role:'group','aria-label':'自評'});
+  [['full','完全掌握'],['partial','部分掌握'],['none','尚未掌握']].forEach(([k,t])=>row.appendChild(el('button',{class:'btn',type:'button','aria-pressed':cur===k?'true':'false',onclick:()=>{
+    if(!a) return; a.selfRating=k; a.result='rated'; a.ratedAt=nowISO(); save(); toast(k==='full'?'已記錄：完全掌握':'已記錄，並加入錯題本'); rerenderSession(); }},t)));
+  wrap.appendChild(row);
+  wrap.appendChild(el('div',{class:'small',style:'margin-top:.3rem'},cur?`目前自評：${RATING_LABEL[cur]}`+(cur!=='full'?'（已列入錯題本）':''):'尚未自評（列為「待評」）'));
+  return wrap;
+}
+
+/* ---------- 模擬考交卷 ---------- */
+function submitExam(){
+  const n=SESSION.qids.length; const done=SESSION.qids.filter(id=>{const v=SESSION.exam.answers[id]; return Array.isArray(v)?v.length:String(v||'').trim();}).length;
+  if(!confirm(`已作答 ${done} / ${n} 題，確定交卷？`)) return;
+  const res={}; let correct=0, scored=0, cons=0;
+  SESSION.qids.forEach(id=>{ const q=BANK.byId.get(id); const ans=SESSION.exam.answers[id];
+    if(isChoice(q)){
+      if(!ans||!ans.length){ const a=recordAttempt(q,{answer:null,result:'skipped',selfRating:null}); res[id]={result:'skipped',attemptId:a&&a.attemptId}; return; }
+      const sc=isScorable(q)&&arr(q.correctOptionIds).length; const r=!sc?'unscored':(sameSet(ans,arr(q.correctOptionIds))?'correct':'wrong');
+      if(sc){ scored++; if(r==='correct') correct++; }
+      const a=recordAttempt(q,{answer:ans.slice(),result:r,selfRating:null}); res[id]={result:r,attemptId:a&&a.attemptId};
+    } else {
+      if(!String(ans||'').trim()){ const a=recordAttempt(q,{answer:null,result:'skipped',selfRating:null}); res[id]={result:'skipped',attemptId:a&&a.attemptId}; return; }
+      cons++; const a=recordAttempt(q,{answer:ans,result:'pending',selfRating:null}); res[id]={result:'pending',attemptId:a&&a.attemptId};
+    }
+  });
+  SESSION.exam.submitted=true; SESSION.exam.results=res;
+  (store.exams||(store.exams=[])).push({id:SESSION.id,at:nowISO(),n,correct,scored,constructed:cons}); save();
+  Speech.stop(); go('session');
+}
+function renderExamResult(app){
+  const res=SESSION.exam.results; let correct=0,scored=0;
+  Object.values(res).forEach(r=>{ if(r.result==='correct'||r.result==='wrong'){ scored++; if(r.result==='correct') correct++; } });
+  app.appendChild(el('h1',null,'模擬考結果'));
+  app.appendChild(el('div',{class:'grid'},
+    el('div',{class:'card'},el('div',{class:'muted small'},'選擇題得分'),el('div',{class:'stat'},`${correct} / ${scored}`),el('div',{class:'small muted'},pct(correct,scored))),
+    el('div',{class:'card'},el('div',{class:'muted small'},'非選題'),el('div',{class:'stat'},Object.values(res).filter(r=>r.result==='pending'||r.result==='rated').length),el('div',{class:'small muted'},'請於下方逐題自評')),
+    el('div',{class:'card'},el('div',{class:'muted small'},'未作答'),el('div',{class:'stat'},Object.values(res).filter(r=>r.result==='skipped').length))));
+  app.appendChild(el('div',{class:'row',style:'margin:.8rem 0'},
+    el('button',{class:'btn primary',type:'button',onclick:()=>{ const ids=SESSION.qids.filter(id=>['wrong','skipped'].includes(res[id].result)); if(!ids.length) return toast('沒有答錯或未作答的選擇題'); startSession(ids,'mistake','模擬考錯題重練','mistakes'); }},'重練本次錯題'),
+    el('button',{class:'btn',type:'button',onclick:()=>go('exam')},'回模擬考設定')));
+  SESSION.qids.forEach((id,i)=>{ const q=BANK.byId.get(id); const r=res[id]; const ans=SESSION.exam.answers[id];
+    const box=el('article',{class:'qbox'});
+    box.appendChild(el('div',{class:'tags'},el('span',{class:'tag'},`第 ${i+1} 題`),el('span',{class:'tag'},chapterName(chapterOf(q))),el('span',{class:'tag'},TYPE_LABEL[q.type]),
+      el('span',{class:'tag '+(r.result==='correct'?'ok':r.result==='wrong'?'bad':'warn')},RESULT_LABEL[r.result]||r.result)));
+    box.appendChild(el('div',{class:'stem'},q.stem));
+    arr(q.subquestions).forEach(s=>box.appendChild(el('div',{class:'subq'},typeof s==='string'?s:`${s.label||''} ${s.text||''}`)));
+    if(isChoice(q)){ const list=el('div',{class:'opts'}); (q.options||[]).forEach(o=>{ const ch=(ans||[]).includes(o.id), co=arr(q.correctOptionIds).includes(o.id);
+        list.appendChild(el('div',{class:'opt'+(co?' correct':'')+(ch&&!co?' wrong':'')},el('span',{class:'lab'},`(${o.label})`),el('span',{class:'txt'},o.text),el('span',{class:'mark'},co&&ch?'✓ 正解（你的選擇）':co?'✓ 正解':ch?'✗ 你的選擇':''))); });
+      box.appendChild(list); }
+    else { box.appendChild(el('div',{class:'card soft pre'},ans?'我的作答：\n'+ans:'（未作答）')); }
+    const ex=explanationPanel(q); ex.hidden=true;
+    const b=el('button',{class:'btn',type:'button',onclick:()=>{ ex.hidden=!ex.hidden; b.textContent=ex.hidden?'查看解答與解析':'收合解答與解析'; }},'查看解答與解析');
+    box.appendChild(el('div',{class:'row'},b,el('button',{class:'btn small',type:'button',onclick:()=>Speech.speak(speakTextExplanation(q))},'🔊 朗讀解析'),el('button',{class:'btn small',type:'button',onclick:Speech.stop},'停止')));
+    box.appendChild(ex);
+    if(!isChoice(q) && r.attemptId && (r.result==='pending'||r.result==='rated')) box.appendChild(selfAssess(q,r.attemptId));
+    app.appendChild(box); });
+}
+
+/* ================= 鍵盤 ================= */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ Speech.stop(); return; }
+  const tag=(e.target&&e.target.tagName)||''; if(/INPUT|TEXTAREA|SELECT/.test(tag)||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(CURRENT!=='session'||!SESSION||(SESSION.mode==='exam'&&SESSION.exam.submitted)) return;
+  const opts=[...document.querySelectorAll('.opts .opt:not(:disabled)')];
+  let k=e.key.toUpperCase(); let idx=-1;
+  if(/^[1-9]$/.test(k)) idx=Number(k)-1; else if(/^[A-H]$/.test(k)) idx=k.charCodeAt(0)-65;
+  if(idx>=0 && opts[idx]){ opts[idx].click(); opts[idx].focus(); e.preventDefault(); return; }
+  if(e.key==='Enter' && e.target && e.target.classList && e.target.classList.contains('opt')){ const b=[...document.querySelectorAll('.btn.primary')].find(x=>x.textContent==='確認答案'); if(b&&!b.disabled){ b.click(); e.preventDefault(); } return; }
+  if(e.key==='ArrowRight' && SESSION.idx<SESSION.qids.length-1){ SESSION.idx++; rerenderSession(); }
+  if(e.key==='ArrowLeft' && SESSION.idx>0){ SESSION.idx--; rerenderSession(); }
+});
+
+/* ================= 啟動 ================= */
+$('#brand').addEventListener('click',()=>go('home'));
+$('#fsUp').addEventListener('click',()=>{ store.prefs.fontSize=Math.min(26,(store.prefs.fontSize||18)+1); applyFont(); save(); });
+$('#fsDown').addEventListener('click',()=>{ store.prefs.fontSize=Math.max(14,(store.prefs.fontSize||18)-1); applyFont(); save(); });
+$('#stopAll').addEventListener('click',()=>{ Speech.stop(); toast('已停止朗讀'); });
+window.addEventListener('beforeunload',()=>{ persistSession();Speech.stop(); });
+$('#toggleMenu').addEventListener('click',()=>setSidebar($('#workspace').classList.contains('collapsed')));
+if(window.matchMedia('(max-width:760px)').matches)setSidebar(false);
+applyFont(); save(); go('home');
+window.__EDPSY__ = {get store(){return store;}, get BANK(){return BANK;}, qState, importJSON, validateBank, APP_VERSION};
+})();
+
+</script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("./sw.js").catch(console.warn);</script></body>
+</html>
